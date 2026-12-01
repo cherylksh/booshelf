@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Build Log",
+      "trigger": "Stop",
+      "action": {
+        "type": "agent",
+        "prompt": "Append one line to BUILD_LOG.md: date, what changed, which Kiro feature was used"
+      },
+      "description": "Documentation",
+      "enabled": true
+    }
+  ]
+}
