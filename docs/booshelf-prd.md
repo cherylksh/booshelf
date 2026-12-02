@@ -177,7 +177,7 @@ Labels: **[M]** Must, **[S]** Should, **[X]** Stretch.
 
 ### US-1 [M] Catalogue a receipt with little effort
 *As a user, I want a receipt turned into proposed item cards so I don't type everything.*
-- Receipt photo upload and pasted email text both work. *(Saved email file upload [S].)*
+- Pasted email text works. *(Receipt photo and saved email file upload [S].)*
 - Each product becomes its own proposal, with quantity where shown.
 - Each proposal links to the original receipt, which is saved before extraction starts.
 - Uncertain fields are visibly marked.
@@ -227,7 +227,7 @@ Labels: **[M]** Must, **[S]** Should, **[X]** Stretch.
 
 ### Must (the demo depends on these)
 - Sample catalogue pre-loaded for every new visitor, with hand-checked care links
-- Receipt photo upload and pasted email text
+- Pasted receipt email text
 - Extraction into proposals, review, confirm, call numbers
 - "Connect your mailbox (coming soon)" card
 - Simple duplicate warning
@@ -239,6 +239,7 @@ Labels: **[M]** Must, **[S]** Should, **[X]** Stretch.
 - `/.kiro` specs, steering, hooks; README; LICENSE
 
 ### Should (only if a night finishes early)
+- Receipt photo upload (moved from Must on 2 Dec to fit the time)
 - Best-effort care link lookup for newly added items
 - Upload a saved email file (.eml)
 - ZIP import with validation
@@ -266,7 +267,7 @@ Labels: **[M]** Must, **[S]** Should, **[X]** Stretch.
 ### Person-facing
 | ID | Requirement | Priority |
 |---|---|---|
-| H1 | Upload receipt photo; paste email text; (upload .eml) | M (S) |
+| H1 | Paste email text (M); upload receipt photo (S); upload .eml (S) | M / S |
 | H2 | Show one proposal per product with details and source | M |
 | H3 | Accept / edit / reject / not-keeping before confirm | M |
 | H4 | Personal/shared label, status, condition, optional location | M |
