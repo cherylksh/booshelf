@@ -1,50 +1,100 @@
-"use client"
+"use client";
 
-import { useState } from "react"
+import { useState } from "react";
+import { CardDrawer } from "../components/CardDrawer";
+import { CatalogueExportError, CatalogueStorageError } from "../lib/catalogue/types";
+import { useCatalogue } from "../lib/catalogue/useCatalogue";
+
+function downloadBytes(bytes: Uint8Array, filename: string) {
+  const blob = new Blob([bytes as BlobPart], { type: "application/zip" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
 
 export default function HomePage() {
-  const [response, setResponse] = useState<string | null>(null)
-  const [isLoading, setIsLoading] = useState(false)
+  const { catalogue, loading, storageError, dismissStorageError, exportZip } = useCatalogue();
+  const [exporting, setExporting] = useState(false);
+  const [exportFailed, setExportFailed] = useState(false);
 
-  const handleAskLibrarian = async () => {
-    setIsLoading(true)
-    setResponse(null)
+  async function handleExport() {
+    setExporting(true);
+    setExportFailed(false);
     try {
-      const res = await fetch("/api/hello")
-      const data = await res.json()
-      setResponse(data.message)
+      downloadBytes(await exportZip(), "booshelf-catalogue.zip");
     } catch (error) {
-      console.error("Error:", error)
-      setResponse("Failed to get a response from the librarian.")
+      if (error instanceof CatalogueExportError) {
+        setExportFailed(true);
+      } else if (!(error instanceof CatalogueStorageError)) {
+        throw error;
+      }
     } finally {
-      setIsLoading(false)
+      setExporting(false);
     }
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center p-24">
-      <main className="flex flex-col items-center justify-center gap-8">
-        <h1 className="text-4xl font-bold tracking-tight">
-          Welcome to Booshelf
-        </h1>
-        <p className="text-gray-500 dark:text-gray-400">
-          Ask the ghost librarian for a greeting
-        </p>
+    <main className="mx-auto max-w-5xl p-6">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-mono text-3xl font-bold text-stone-900">Booshelf catalogue</h1>
         <button
-          onClick={handleAskLibrarian}
-          disabled={isLoading}
-          className="rounded-md bg-indigo-600 px-6 py-3 text-lg font-medium text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+          type="button"
+          onClick={handleExport}
+          disabled={exporting || !catalogue}
+          className="rounded-sm border border-stone-700 bg-white px-4 py-2 font-mono text-sm font-semibold text-stone-900 hover:bg-amber-50 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {isLoading ? "Asking..." : "Ask the ghost librarian"}
+          {exporting ? "Exporting…" : "Export ZIP"}
         </button>
-        {response && (
-          <div className="mt-8 rounded-lg bg-gray-100 p-6 dark:bg-gray-800">
-            <p className="text-xl italic text-gray-700 dark:text-gray-300">
-              "{response}"
-            </p>
-          </div>
-        )}
-      </main>
-    </div>
-  )
+      </header>
+
+      {storageError && (
+        <div
+          role="alert"
+          className="mb-4 flex items-start justify-between gap-3 rounded-sm border border-red-700 bg-red-50 p-3 font-mono text-sm text-red-900"
+        >
+          <span>
+            Your changes couldn&apos;t be saved — try again or check browser storage settings.
+          </span>
+          <button
+            type="button"
+            onClick={dismissStorageError}
+            aria-label="Dismiss storage error"
+            className="font-semibold underline"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {exportFailed && (
+        <div
+          role="alert"
+          className="mb-4 flex items-start justify-between gap-3 rounded-sm border border-red-700 bg-red-50 p-3 font-mono text-sm text-red-900"
+        >
+          <span>The export failed. No file was downloaded.</span>
+          <button
+            type="button"
+            onClick={handleExport}
+            disabled={exporting}
+            className="font-semibold underline disabled:opacity-50"
+          >
+            Retry export
+          </button>
+        </div>
+      )}
+
+      {loading && !catalogue ? (
+        <p className="font-mono text-stone-700">Loading the drawer…</p>
+      ) : catalogue ? (
+        <CardDrawer catalogue={catalogue} />
+      ) : (
+        <p className="font-mono text-stone-700">The catalogue could not be loaded.</p>
+      )}
+    </main>
+  );
 }

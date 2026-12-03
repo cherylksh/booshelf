@@ -1,0 +1,425 @@
+{
+  "prod-cast-iron-pan": {
+    "productId": "prod-cast-iron-pan",
+    "name": {
+      "value": "Cast iron frying pan",
+      "provenance": "confirmed"
+    },
+    "category": {
+      "value": "Kitchen",
+      "provenance": "confirmed"
+    },
+    "careLinks": [
+      {
+        "value": "https://en.wikipedia.org/wiki/Cast-iron_cookware",
+        "provenance": "confirmed"
+      }
+    ],
+    "keywords": {
+      "value": [
+        "pan",
+        "skillet",
+        "cookware"
+      ],
+      "provenance": "confirmed"
+    }
+  },
+  "prod-chef-knife": {
+    "productId": "prod-chef-knife",
+    "name": {
+      "value": "Chef's knife",
+      "provenance": "confirmed"
+    },
+    "category": {
+      "value": "Kitchen",
+      "provenance": "confirmed"
+    },
+    "careLinks": [
+      {
+        "value": "https://en.wikipedia.org/wiki/Knife_sharpening",
+        "provenance": "confirmed"
+      }
+    ],
+    "keywords": {
+      "value": [
+        "knife",
+        "blade",
+        "cooking"
+      ],
+      "provenance": "confirmed"
+    }
+  },
+  "prod-blender": {
+    "productId": "prod-blender",
+    "name": {
+      "value": "Countertop blender",
+      "provenance": "confirmed"
+    },
+    "category": {
+      "value": "Kitchen",
+      "provenance": "confirmed"
+    },
+    "careLinks": [
+      {
+        "value": "https://en.wikipedia.org/wiki/Blender",
+        "provenance": "confirmed"
+      }
+    ],
+    "keywords": {
+      "value": [
+        "smoothie",
+        "appliance"
+      ],
+      "provenance": "confirmed"
+    }
+  },
+  "prod-kettle": {
+    "productId": "prod-kettle",
+    "name": {
+      "value": "Electric kettle",
+      "provenance": "confirmed"
+    },
+    "category": {
+      "value": "Kitchen",
+      "provenance": "confirmed"
+    },
+    "careLinks": [
+      {
+        "value": "https://en.wikipedia.org/wiki/Descaling",
+        "provenance": "confirmed"
+      },
+      {
+        "value": "https://en.wikipedia.org/wiki/Electric_kettle",
+        "provenance": "confirmed"
+      }
+    ],
+    "keywords": {
+      "value": [
+        "tea",
+        "appliance",
+        "descale"
+      ],
+      "provenance": "confirmed"
+    }
+  },
+  "prod-hand-saw": {
+    "productId": "prod-hand-saw",
+    "name": {
+      "value": "Hand saw",
+      "provenance": "confirmed"
+    },
+    "category": {
+      "value": "Tools",
+      "provenance": "confirmed"
+    },
+    "careLinks": [
+      {
+        "value": "https://en.wikipedia.org/wiki/Hand_saw",
+        "provenance": "confirmed"
+      }
+    ],
+    "keywords": {
+      "value": [
+        "saw",
+        "wood",
+        "cutting"
+      ],
+      "provenance": "confirmed"
+    }
+  },
+  "prod-screwdriver-set": {
+    "productId": "prod-screwdriver-set",
+    "name": {
+      "value": "Screwdriver set",
+      "provenance": "confirmed"
+    },
+    "category": {
+      "value": "Tools",
+      "provenance": "confirmed"
+    },
+    "careLinks": [
+      {
+        "value": "https://en.wikipedia.org/wiki/Screwdriver",
+        "provenance": "confirmed"
+      }
+    ],
+    "keywords": {
+      "value": [
+        "screwdriver",
+        "driver",
+        "hand tool"
+      ],
+      "provenance": "confirmed"
+    }
+  },
+  "prod-claw-hammer": {
+    "productId": "prod-claw-hammer",
+    "name": {
+      "value": "Claw hammer",
+      "provenance": "confirmed"
+    },
+    "category": {
+      "value": "Tools",
+      "provenance": "confirmed"
+    },
+    "careLinks": [
+      {
+        "value": "https://en.wikipedia.org/wiki/Hammer",
+        "provenance": "confirmed"
+      }
+    ],
+    "keywords": {
+      "value": [
+        "hammer",
+        "nails"
+      ],
+      "provenance": "confirmed"
+    }
+  },
+  "prod-tent": {
+    "productId": "prod-tent",
+    "name": {
+      "value": "Two-person tent",
+      "provenance": "confirmed"
+    },
+    "category": {
+      "value": "Outdoors",
+      "provenance": "confirmed"
+    },
+    "careLinks": [
+      {
+        "value": "https://en.wikipedia.org/wiki/Tent",
+        "provenance": "confirmed"
+      },
+      {
+        "value": "https://en.wikipedia.org/wiki/Waterproofing",
+        "provenance": "confirmed"
+      }
+    ],
+    "keywords": {
+      "value": [
+        "camping",
+        "shelter"
+      ],
+      "provenance": "confirmed"
+    }
+  },
+  "prod-sleeping-bag": {
+    "productId": "prod-sleeping-bag",
+    "name": {
+      "value": "Sleeping bag",
+      "provenance": "confirmed"
+    },
+    "category": {
+      "value": "Outdoors",
+      "provenance": "confirmed"
+    },
+    "careLinks": [
+      {
+        "value": "https://en.wikipedia.org/wiki/Sleeping_bag",
+        "provenance": "confirmed"
+      }
+    ],
+    "keywords": {
+      "value": [
+        "camping",
+        "bedding"
+      ],
+      "provenance": "confirmed"
+    }
+  },
+  "prod-bicycle": {
+    "productId": "prod-bicycle",
+    "name": {
+      "value": "Commuter bicycle",
+      "provenance": "confirmed"
+    },
+    "category": {
+      "value": "Outdoors",
+      "provenance": "confirmed"
+    },
+    "careLinks": [
+      {
+        "value": "https://en.wikipedia.org/wiki/Bicycle_maintenance",
+        "provenance": "confirmed"
+      },
+      {
+        "value": "https://en.wikipedia.org/wiki/Bicycle_chain",
+        "provenance": "confirmed"
+      }
+    ],
+    "keywords": {
+      "value": [
+        "bike",
+        "cycling",
+        "chain"
+      ],
+      "provenance": "confirmed"
+    }
+  },
+  "prod-leather-boots": {
+    "productId": "prod-leather-boots",
+    "name": {
+      "value": "Leather boots",
+      "provenance": "confirmed"
+    },
+    "category": {
+      "value": "Clothing",
+      "provenance": "confirmed"
+    },
+    "careLinks": [
+      {
+        "value": "https://en.wikipedia.org/wiki/Leather",
+        "provenance": "confirmed"
+      },
+      {
+        "value": "https://en.wikipedia.org/wiki/Shoe_polish",
+        "provenance": "confirmed"
+      }
+    ],
+    "keywords": {
+      "value": [
+        "boots",
+        "shoes",
+        "footwear"
+      ],
+      "provenance": "confirmed"
+    }
+  },
+  "prod-wool-jumper": {
+    "productId": "prod-wool-jumper",
+    "name": {
+      "value": "Wool jumper",
+      "provenance": "confirmed"
+    },
+    "category": {
+      "value": "Clothing",
+      "provenance": "confirmed"
+    },
+    "careLinks": [
+      {
+        "value": "https://en.wikipedia.org/wiki/Laundry_symbol",
+        "provenance": "confirmed"
+      },
+      {
+        "value": "https://en.wikipedia.org/wiki/Stain_removal",
+        "provenance": "confirmed"
+      }
+    ],
+    "keywords": {
+      "value": [
+        "sweater",
+        "knitwear",
+        "winter"
+      ],
+      "provenance": "confirmed"
+    }
+  },
+  "prod-novel": {
+    "productId": "prod-novel",
+    "name": {
+      "value": "Paperback novel",
+      "provenance": "confirmed"
+    },
+    "category": {
+      "value": "Books",
+      "provenance": "confirmed"
+    },
+    "careLinks": [
+      {
+        "value": "https://en.wikipedia.org/wiki/Book_preservation",
+        "provenance": "confirmed"
+      }
+    ],
+    "keywords": {
+      "value": [
+        "book",
+        "reading",
+        "fiction"
+      ],
+      "provenance": "confirmed"
+    }
+  },
+  "prod-headphones": {
+    "productId": "prod-headphones",
+    "name": {
+      "value": "Wired headphones",
+      "provenance": "confirmed"
+    },
+    "category": {
+      "value": "Electronics",
+      "provenance": "confirmed"
+    },
+    "careLinks": [
+      {
+        "value": "https://www.epa.gov/recycle/electronics-donation-and-recycling",
+        "provenance": "confirmed"
+      },
+      {
+        "value": "https://en.wikipedia.org/wiki/Headphones",
+        "provenance": "confirmed"
+      }
+    ],
+    "keywords": {
+      "value": [
+        "audio",
+        "music"
+      ],
+      "provenance": "confirmed"
+    }
+  },
+  "prod-torch": {
+    "productId": "prod-torch",
+    "name": {
+      "value": "Rechargeable torch",
+      "provenance": "confirmed"
+    },
+    "category": {
+      "value": "Electronics",
+      "provenance": "confirmed"
+    },
+    "careLinks": [
+      {
+        "value": "https://www.epa.gov/recycle/used-household-batteries",
+        "provenance": "confirmed"
+      },
+      {
+        "value": "https://en.wikipedia.org/wiki/Lithium-ion_battery",
+        "provenance": "confirmed"
+      }
+    ],
+    "keywords": {
+      "value": [
+        "flashlight",
+        "battery",
+        "light"
+      ],
+      "provenance": "confirmed"
+    }
+  },
+  "prod-board-game": {
+    "productId": "prod-board-game",
+    "name": {
+      "value": "Family board game",
+      "provenance": "confirmed"
+    },
+    "category": {
+      "value": "Games",
+      "provenance": "confirmed"
+    },
+    "careLinks": [
+      {
+        "value": "https://en.wikipedia.org/wiki/Board_game",
+        "provenance": "confirmed"
+      }
+    ],
+    "keywords": {
+      "value": [
+        "game",
+        "family",
+        "play"
+      ],
+      "provenance": "confirmed"
+    }
+  }
+}

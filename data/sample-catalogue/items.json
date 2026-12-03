@@ -1,0 +1,402 @@
+[
+  {
+    "itemId": "sample-item-cast-iron-pan",
+    "callNumber": "KIT-0001",
+    "productId": "prod-cast-iron-pan",
+    "ownerLabel": {
+      "value": "shared",
+      "provenance": "confirmed"
+    },
+    "status": {
+      "value": "owned",
+      "provenance": "confirmed"
+    },
+    "sourceIds": [
+      "sample-data"
+    ],
+    "createdAt": "2025-01-01T09:00:00.000Z",
+    "condition": {
+      "value": "good",
+      "provenance": "confirmed"
+    },
+    "location": {
+      "value": "kitchen cupboard",
+      "provenance": "confirmed"
+    }
+  },
+  {
+    "itemId": "sample-item-chef-knife",
+    "callNumber": "KIT-0002",
+    "productId": "prod-chef-knife",
+    "ownerLabel": {
+      "value": "shared",
+      "provenance": "confirmed"
+    },
+    "status": {
+      "value": "owned",
+      "provenance": "confirmed"
+    },
+    "sourceIds": [
+      "sample-data"
+    ],
+    "createdAt": "2025-01-01T09:00:00.000Z",
+    "condition": {
+      "value": "sharp",
+      "provenance": "confirmed"
+    },
+    "location": {
+      "value": "kitchen drawer",
+      "provenance": "confirmed"
+    }
+  },
+  {
+    "itemId": "sample-item-blender",
+    "callNumber": "KIT-0003",
+    "productId": "prod-blender",
+    "ownerLabel": {
+      "value": "shared",
+      "provenance": "confirmed"
+    },
+    "status": {
+      "value": "broken",
+      "provenance": "confirmed"
+    },
+    "sourceIds": [
+      "sample-data"
+    ],
+    "createdAt": "2025-01-01T09:00:00.000Z",
+    "condition": {
+      "value": "motor stalls",
+      "provenance": "confirmed"
+    },
+    "location": {
+      "value": "hall cupboard",
+      "provenance": "confirmed"
+    }
+  },
+  {
+    "itemId": "sample-item-kettle",
+    "callNumber": "KIT-0004",
+    "productId": "prod-kettle",
+    "ownerLabel": {
+      "value": "shared",
+      "provenance": "confirmed"
+    },
+    "status": {
+      "value": "owned",
+      "provenance": "confirmed"
+    },
+    "sourceIds": [
+      "sample-data"
+    ],
+    "createdAt": "2025-01-01T09:00:00.000Z",
+    "condition": {
+      "value": "good",
+      "provenance": "confirmed"
+    },
+    "location": {
+      "value": "kitchen bench",
+      "provenance": "confirmed"
+    }
+  },
+  {
+    "itemId": "sample-item-hand-saw",
+    "callNumber": "TOL-0001",
+    "productId": "prod-hand-saw",
+    "ownerLabel": {
+      "value": "shared",
+      "provenance": "confirmed"
+    },
+    "status": {
+      "value": "lent-out",
+      "provenance": "confirmed"
+    },
+    "sourceIds": [
+      "sample-data"
+    ],
+    "createdAt": "2025-01-01T09:00:00.000Z",
+    "condition": {
+      "value": "worn",
+      "provenance": "confirmed"
+    },
+    "location": {
+      "value": "garage shelf",
+      "provenance": "confirmed"
+    }
+  },
+  {
+    "itemId": "sample-item-screwdriver-set",
+    "callNumber": "TOL-0002",
+    "productId": "prod-screwdriver-set",
+    "ownerLabel": {
+      "value": "personal",
+      "provenance": "confirmed"
+    },
+    "status": {
+      "value": "owned",
+      "provenance": "confirmed"
+    },
+    "sourceIds": [
+      "sample-data"
+    ],
+    "createdAt": "2025-01-01T09:00:00.000Z",
+    "condition": {
+      "value": "good",
+      "provenance": "confirmed"
+    },
+    "location": {
+      "value": "garage toolbox",
+      "provenance": "confirmed"
+    }
+  },
+  {
+    "itemId": "sample-item-claw-hammer",
+    "callNumber": "TOL-0003",
+    "productId": "prod-claw-hammer",
+    "ownerLabel": {
+      "value": "shared",
+      "provenance": "confirmed"
+    },
+    "status": {
+      "value": "owned",
+      "provenance": "confirmed"
+    },
+    "sourceIds": [
+      "sample-data"
+    ],
+    "createdAt": "2025-01-01T09:00:00.000Z",
+    "condition": {
+      "value": "good",
+      "provenance": "confirmed"
+    },
+    "location": {
+      "value": "garage toolbox",
+      "provenance": "confirmed"
+    }
+  },
+  {
+    "itemId": "sample-item-tent",
+    "callNumber": "OUT-0001",
+    "productId": "prod-tent",
+    "ownerLabel": {
+      "value": "shared",
+      "provenance": "confirmed"
+    },
+    "status": {
+      "value": "owned",
+      "provenance": "confirmed"
+    },
+    "sourceIds": [
+      "sample-data"
+    ],
+    "createdAt": "2025-01-01T09:00:00.000Z",
+    "condition": {
+      "value": "clean and dry",
+      "provenance": "confirmed"
+    },
+    "location": {
+      "value": "spare room",
+      "provenance": "confirmed"
+    }
+  },
+  {
+    "itemId": "sample-item-sleeping-bag",
+    "callNumber": "OUT-0002",
+    "productId": "prod-sleeping-bag",
+    "ownerLabel": {
+      "value": "personal",
+      "provenance": "confirmed"
+    },
+    "status": {
+      "value": "owned",
+      "provenance": "confirmed"
+    },
+    "sourceIds": [
+      "sample-data"
+    ],
+    "createdAt": "2025-01-01T09:00:00.000Z",
+    "condition": {
+      "value": "a little worn",
+      "provenance": "confirmed"
+    },
+    "location": {
+      "value": "spare room",
+      "provenance": "confirmed"
+    }
+  },
+  {
+    "itemId": "sample-item-bicycle",
+    "callNumber": "OUT-0003",
+    "productId": "prod-bicycle",
+    "ownerLabel": {
+      "value": "personal",
+      "provenance": "confirmed"
+    },
+    "status": {
+      "value": "owned",
+      "provenance": "confirmed"
+    },
+    "sourceIds": [
+      "sample-data"
+    ],
+    "createdAt": "2025-01-01T09:00:00.000Z",
+    "condition": {
+      "value": "needs oil",
+      "provenance": "confirmed"
+    },
+    "location": {
+      "value": "hallway",
+      "provenance": "confirmed"
+    }
+  },
+  {
+    "itemId": "sample-item-leather-boots",
+    "callNumber": "CLO-0001",
+    "productId": "prod-leather-boots",
+    "ownerLabel": {
+      "value": "personal",
+      "provenance": "confirmed"
+    },
+    "status": {
+      "value": "owned",
+      "provenance": "confirmed"
+    },
+    "sourceIds": [
+      "sample-data"
+    ],
+    "createdAt": "2025-01-01T09:00:00.000Z",
+    "condition": {
+      "value": "scuffed",
+      "provenance": "confirmed"
+    },
+    "location": {
+      "value": "shoe rack",
+      "provenance": "confirmed"
+    }
+  },
+  {
+    "itemId": "sample-item-wool-jumper",
+    "callNumber": "CLO-0002",
+    "productId": "prod-wool-jumper",
+    "ownerLabel": {
+      "value": "personal",
+      "provenance": "confirmed"
+    },
+    "status": {
+      "value": "gone",
+      "provenance": "confirmed"
+    },
+    "sourceIds": [
+      "sample-data"
+    ],
+    "createdAt": "2025-01-01T09:00:00.000Z",
+    "condition": {
+      "value": "donated",
+      "provenance": "confirmed"
+    },
+    "location": {
+      "value": "none",
+      "provenance": "confirmed"
+    }
+  },
+  {
+    "itemId": "sample-item-novel",
+    "callNumber": "BOK-0001",
+    "productId": "prod-novel",
+    "ownerLabel": {
+      "value": "personal",
+      "provenance": "confirmed"
+    },
+    "status": {
+      "value": "owned",
+      "provenance": "confirmed"
+    },
+    "sourceIds": [
+      "sample-data"
+    ],
+    "createdAt": "2025-01-01T09:00:00.000Z",
+    "condition": {
+      "value": "well read",
+      "provenance": "confirmed"
+    },
+    "location": {
+      "value": "living room shelf",
+      "provenance": "confirmed"
+    }
+  },
+  {
+    "itemId": "sample-item-headphones",
+    "callNumber": "ELE-0001",
+    "productId": "prod-headphones",
+    "ownerLabel": {
+      "value": "personal",
+      "provenance": "confirmed"
+    },
+    "status": {
+      "value": "owned",
+      "provenance": "confirmed"
+    },
+    "sourceIds": [
+      "sample-data"
+    ],
+    "createdAt": "2025-01-01T09:00:00.000Z",
+    "condition": {
+      "value": "good",
+      "provenance": "confirmed"
+    },
+    "location": {
+      "value": "desk drawer",
+      "provenance": "confirmed"
+    }
+  },
+  {
+    "itemId": "sample-item-torch",
+    "callNumber": "ELE-0002",
+    "productId": "prod-torch",
+    "ownerLabel": {
+      "value": "shared",
+      "provenance": "confirmed"
+    },
+    "status": {
+      "value": "owned",
+      "provenance": "confirmed"
+    },
+    "sourceIds": [
+      "sample-data"
+    ],
+    "createdAt": "2025-01-01T09:00:00.000Z",
+    "condition": {
+      "value": "good",
+      "provenance": "confirmed"
+    },
+    "location": {
+      "value": "hall cupboard",
+      "provenance": "confirmed"
+    }
+  },
+  {
+    "itemId": "sample-item-board-game",
+    "callNumber": "HOB-0001",
+    "productId": "prod-board-game",
+    "ownerLabel": {
+      "value": "shared",
+      "provenance": "confirmed"
+    },
+    "status": {
+      "value": "owned",
+      "provenance": "confirmed"
+    },
+    "sourceIds": [
+      "sample-data"
+    ],
+    "createdAt": "2025-01-01T09:00:00.000Z",
+    "condition": {
+      "value": "box corners worn",
+      "provenance": "confirmed"
+    },
+    "location": {
+      "value": "living room shelf",
+      "provenance": "confirmed"
+    }
+  }
+]
