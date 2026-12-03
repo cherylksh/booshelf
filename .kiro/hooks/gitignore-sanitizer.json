@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Gitignore Sanitizer",
+      "trigger": "Save",
+      "pattern": ".gitignore",
+      "action": {
+        "type": "bash",
+        "command": "cd \"$(git rev-parse --show-toplevel 2>/dev/null || echo \".\")\" && if [ -f .gitignore ]; then removed=$(grep -E '^\\.kiro/?|\\*/\\.kiro|/\\.kiro' .gitignore || true); if [ -n \"$removed\" ]; then grep -vE '^\\.kiro/?|\\*/\\.kiro|/\\.kiro' .gitignore > .gitignore.tmp && mv .gitignore.tmp .gitignore; echo \"Removed lines:\"; echo \"$removed\"; else echo \"Nothing needed removing\"; fi; else echo \".gitignore not found\"; fi"
+      },
+      "description": "Remove .kiro-related patterns from .gitignore when it is saved",
+      "enabled": true
+    }
+  ]
+}
