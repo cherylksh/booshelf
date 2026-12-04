@@ -16,7 +16,7 @@ export const RESTING_MESSAGE = "The librarian is resting, try again later";
 
 const FAILURE_MESSAGES: Record<DecisionFailureReason, string> = {
   network:
-    "The librarian could not reach the AI service. Check your connection and the API key setup, then try again.",
+    "The librarian couldn't get an answer from the AI service just now. It is often busy for a moment. Please try again.",
   timeout: "The librarian took too long to answer. Try again.",
   quota: "The librarian has hit the AI usage limit for now. Try again later.",
   "schema-mismatch": "The librarian got an answer it could not understand. Try asking again or rephrase.",
