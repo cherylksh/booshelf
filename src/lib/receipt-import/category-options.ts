@@ -57,3 +57,27 @@ export function categoryOptions(cat: Catalogue, query: string): CategoryOptions 
   if (normalized === "" || byKey.has(key(normalized))) return { options };
   return { options, create: { name: normalized, code: resolveCategoryCode(cat, normalized) } };
 }
+
+function singular(s: string): string {
+  return s.length > 3 && s.endsWith("s") ? s.slice(0, -1) : s;
+}
+/**
+ * Finds the existing or starter category an extracted name should file under, or
+ * undefined when none fits. Tries, in order: same name ignoring case and spaces,
+ * same name ignoring a plural "s", then one name containing the other (names of
+ * 4+ letters only, so "Kitchenware" fits "Kitchen" but "Art" matches nothing).
+ */
+export function matchExistingCategory(cat: Catalogue, name: string): string | undefined {
+  const target = squash(normalizeCategoryName(name));
+  if (target === "") return undefined;
+  const names = categoryOptions(cat, "").options.map((o) => o.name);
+  const same = (a: string, b: string) => squash(a) === squash(b);
+  return (
+    names.find((n) => same(n, name)) ??
+    names.find((n) => singular(squash(n)) === singular(target)) ??
+    names.find((n) => {
+      const s = squash(n);
+      return s.length >= 4 && target.length >= 4 && (target.includes(s) || s.includes(target));
+    })
+  );
+}

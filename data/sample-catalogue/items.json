@@ -12,7 +12,7 @@
       "provenance": "confirmed"
     },
     "sourceIds": [
-      "sample-data"
+      "sample-receipt-kit-0001"
     ],
     "createdAt": "2025-01-01T09:00:00.000Z",
     "condition": {
@@ -37,7 +37,7 @@
       "provenance": "confirmed"
     },
     "sourceIds": [
-      "sample-data"
+      "sample-receipt-kit-0002"
     ],
     "createdAt": "2025-01-01T09:00:00.000Z",
     "condition": {
@@ -62,7 +62,7 @@
       "provenance": "confirmed"
     },
     "sourceIds": [
-      "sample-data"
+      "sample-receipt-kit-0003"
     ],
     "createdAt": "2025-01-01T09:00:00.000Z",
     "condition": {
@@ -87,7 +87,7 @@
       "provenance": "confirmed"
     },
     "sourceIds": [
-      "sample-data"
+      "sample-receipt-kit-0004"
     ],
     "createdAt": "2025-01-01T09:00:00.000Z",
     "condition": {
@@ -112,7 +112,7 @@
       "provenance": "confirmed"
     },
     "sourceIds": [
-      "sample-data"
+      "sample-receipt-tol-0001"
     ],
     "createdAt": "2025-01-01T09:00:00.000Z",
     "condition": {
@@ -137,7 +137,7 @@
       "provenance": "confirmed"
     },
     "sourceIds": [
-      "sample-data"
+      "sample-receipt-tol-0002"
     ],
     "createdAt": "2025-01-01T09:00:00.000Z",
     "condition": {
@@ -162,7 +162,7 @@
       "provenance": "confirmed"
     },
     "sourceIds": [
-      "sample-data"
+      "sample-receipt-tol-0003"
     ],
     "createdAt": "2025-01-01T09:00:00.000Z",
     "condition": {
@@ -187,7 +187,7 @@
       "provenance": "confirmed"
     },
     "sourceIds": [
-      "sample-data"
+      "sample-receipt-out-0001"
     ],
     "createdAt": "2025-01-01T09:00:00.000Z",
     "condition": {
@@ -212,7 +212,7 @@
       "provenance": "confirmed"
     },
     "sourceIds": [
-      "sample-data"
+      "sample-receipt-out-0002"
     ],
     "createdAt": "2025-01-01T09:00:00.000Z",
     "condition": {
@@ -237,7 +237,7 @@
       "provenance": "confirmed"
     },
     "sourceIds": [
-      "sample-data"
+      "sample-receipt-out-0003"
     ],
     "createdAt": "2025-01-01T09:00:00.000Z",
     "condition": {
@@ -262,7 +262,7 @@
       "provenance": "confirmed"
     },
     "sourceIds": [
-      "sample-data"
+      "sample-receipt-clo-0001"
     ],
     "createdAt": "2025-01-01T09:00:00.000Z",
     "condition": {
@@ -287,7 +287,7 @@
       "provenance": "confirmed"
     },
     "sourceIds": [
-      "sample-data"
+      "sample-receipt-clo-0002"
     ],
     "createdAt": "2025-01-01T09:00:00.000Z",
     "condition": {
@@ -312,7 +312,7 @@
       "provenance": "confirmed"
     },
     "sourceIds": [
-      "sample-data"
+      "sample-receipt-bok-0001"
     ],
     "createdAt": "2025-01-01T09:00:00.000Z",
     "condition": {
@@ -337,7 +337,7 @@
       "provenance": "confirmed"
     },
     "sourceIds": [
-      "sample-data"
+      "sample-receipt-ele-0001"
     ],
     "createdAt": "2025-01-01T09:00:00.000Z",
     "condition": {
@@ -362,7 +362,7 @@
       "provenance": "confirmed"
     },
     "sourceIds": [
-      "sample-data"
+      "sample-receipt-ele-0002"
     ],
     "createdAt": "2025-01-01T09:00:00.000Z",
     "condition": {
@@ -387,7 +387,7 @@
       "provenance": "confirmed"
     },
     "sourceIds": [
-      "sample-data"
+      "sample-receipt-hob-0001"
     ],
     "createdAt": "2025-01-01T09:00:00.000Z",
     "condition": {

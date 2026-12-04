@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="86" height="86" viewBox="0 0 86 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Faint corner cobweb" opacity="0.22" clip-path="url(#clip0_0_63)">
+<path id="Vector" d="M86 0V86H0M86 86L0 0M86 86L0 43M86 86L43 0" stroke-width="0.8" stroke="#FAF5E8"/>
+<path id="Vector_2" d="M62 86C63.3333 79.3333 64.3333 75.6667 65 75C65 69.6667 66.3333 67.6667 69 69C73.6667 65.6667 75.6667 64.3333 75 65C75.6667 64.3333 79.3333 63.3333 86 62M38 86C41.3333 72.6667 43 65.6667 43 65C45 53 48 48.6667 52 52C61.3333 46 65.6667 43 65 43C65.6667 43 72.6667 41.3333 86 38M14 86C18.6667 65.3333 21.3333 54.6667 22 54C25.3333 36.6667 29.6667 30.3333 35 35C48.3333 26.3333 54.6667 22 54 22C54.6667 21.3333 65.3333 18.6667 86 14" stroke-width="0.8" stroke="#FAF5E8"/>
+</g>
+<defs>
+<clipPath id="clip0_0_63">
+<rect width="86" height="86" fill="white"/>
+</clipPath>
+</defs>
+</svg>

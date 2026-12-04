@@ -82,22 +82,22 @@ export function ManualEntryForm({ catalogue, onSubmit, onCancel }: ManualEntryFo
         {errors[key]}
       </span>
     ) : null;
-  const inputClass = "w-full border border-stone-500 bg-white p-2 text-stone-900";
+  const inputClass = "w-full rounded-[3px] border border-cat-field bg-[#fffcf3] p-2 text-cat-ink";
 
   return (
     <form
       onSubmit={(e) => void submit(e)}
       noValidate
       aria-label="Enter an item by hand"
-      className="space-y-3 rounded-sm border border-stone-500 bg-amber-50 p-4 font-mono text-sm"
+      className="space-y-3 rounded-[4px] border border-cat-line bg-cat-card p-6 font-typewriter text-sm text-cat-ink"
     >
-      <label className="block text-stone-700">
-        <span className="mb-1 block uppercase tracking-wide">Product name</span>
+      <label className="block text-cat-muted">
+        <span className="mb-1 block text-xs font-bold uppercase">Product name</span>
         <input type="text" value={name} onChange={(e) => setName(e.target.value)} className={inputClass} {...field("name")} />
         {message("name")}
       </label>
-      <div className="block text-stone-700">
-        <label htmlFor={`${id}-category`} className="mb-1 block uppercase tracking-wide">
+      <div className="block text-cat-muted">
+        <label htmlFor={`${id}-category`} className="mb-1 block text-xs font-bold uppercase">
           Category
         </label>
         <CategoryPicker
@@ -108,8 +108,8 @@ export function ManualEntryForm({ catalogue, onSubmit, onCancel }: ManualEntryFo
           error={errors.category}
         />
       </div>
-      <label className="block text-stone-700">
-        <span className="mb-1 block uppercase tracking-wide">Quantity</span>
+      <label className="block text-cat-muted">
+        <span className="mb-1 block text-xs font-bold uppercase">Quantity</span>
         <input
           type="number"
           min={1}
@@ -121,8 +121,8 @@ export function ManualEntryForm({ catalogue, onSubmit, onCancel }: ManualEntryFo
         />
         {message("quantity")}
       </label>
-      <label className="block text-stone-700">
-        <span className="mb-1 block uppercase tracking-wide">Owner</span>
+      <label className="block text-cat-muted">
+        <span className="mb-1 block text-xs font-bold uppercase">Owner</span>
         <select
           value={ownerLabel}
           onChange={(e) => setOwnerLabel(e.target.value === "shared" ? "shared" : "personal")}
@@ -132,8 +132,8 @@ export function ManualEntryForm({ catalogue, onSubmit, onCancel }: ManualEntryFo
           <option value="shared">Shared</option>
         </select>
       </label>
-      <label className="block text-stone-700">
-        <span className="mb-1 block uppercase tracking-wide">Location (optional)</span>
+      <label className="block text-cat-muted">
+        <span className="mb-1 block text-xs font-bold uppercase">Location (optional)</span>
         <input type="text" value={location} onChange={(e) => setLocation(e.target.value)} className={inputClass} />
       </label>
       {submitError ? (
@@ -141,16 +141,16 @@ export function ManualEntryForm({ catalogue, onSubmit, onCancel }: ManualEntryFo
           {submitError}
         </p>
       ) : null}
-      <div className="flex justify-end gap-2">
+      <div className="flex justify-start gap-2">
         {onCancel ? (
-          <button type="button" onClick={onCancel} className="border border-stone-500 px-3 py-1">
+          <button type="button" onClick={onCancel} className="rounded-[3px] border border-cat-field bg-cat-card px-4 py-[10px] text-[13px] font-bold text-cat-ink">
             Cancel
           </button>
         ) : null}
         <button
           type="submit"
           disabled={busy}
-          className="border border-stone-900 bg-stone-900 px-3 py-1 text-white"
+          className="rounded-[3px] border border-cat-green bg-cat-green px-4 py-[10px] text-[13px] font-bold text-[#fff9eb] disabled:opacity-60"
         >
           {busy ? "Saving…" : "Add item"}
         </button>

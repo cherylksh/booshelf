@@ -4,6 +4,7 @@ import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import type { UseCatalogue } from "../catalogue/useCatalogue";
 import type { CatalogueStorageError, Source } from "../catalogue/types";
 import { fileProposal, type FilingBlockReason, type FilingOptions } from "./filing";
+import { matchExistingCategory } from "./category-options";
 import { fingerprint } from "./fingerprint";
 import {
   proposalsFromExtractionResponse,
@@ -60,6 +61,8 @@ export type ReceiptImportEvent =
   | { type: "source-save-failed" }
   | { type: "retry" }
   | { type: "enter-by-hand" }
+  /** Start a fresh receipt once every proposal has a decision. */
+  | { type: "start-over" }
   | { type: "edit-field"; proposalId: string; field: string; value: unknown }
   | {
       type: "decide";
@@ -190,6 +193,9 @@ export function reduceReceiptImport(
       }
       return { ...state, stage: "manual-entry" };
 
+    case "start-over":
+      if (state.stage !== "reviewing" || state.proposals.some((p) => p.decision === undefined)) return state;
+      return initialReceiptImportState;
     case "extraction-result": {
       if (state.stage !== "extracting") return state;
       if ("failure" in event.result) {
@@ -239,6 +245,7 @@ export interface UseReceiptImport {
   cancelDuplicate: () => void;
   retry: () => void;
   enterByHand: () => void;
+  startOver: () => void;
   editField: (proposalId: string, field: string, value: unknown) => void;
   decide: (
     proposalId: string,
@@ -308,6 +315,18 @@ export function useReceiptImport(cat: UseCatalogue): UseReceiptImport {
           result = { failure: toExtractionFailureReason({ error: tag, status: response.status }) };
         } else {
           result = proposalsFromExtractionResponse(body, source.sourceId);
+          const known = catRef.current.catalogue;
+          if ("proposals" in result && known) {
+            // Prefer an existing category over a new spelling; flag the change as inferred.
+            result = {
+              proposals: result.proposals.map((p) => {
+                const fit = matchExistingCategory(known, p.category.value);
+                return fit && fit !== p.category.value
+                  ? { ...p, category: { ...p.category, value: fit, provenance: "inferred" as const } }
+                  : p;
+              }),
+            };
+          }
         }
       } catch (error) {
         result = { failure: toExtractionFailureReason(error) };
@@ -371,6 +390,7 @@ export function useReceiptImport(cat: UseCatalogue): UseReceiptImport {
     cancelDuplicate: useCallback(() => dispatch({ type: "cancel-duplicate" }), []),
     retry: useCallback(() => dispatch({ type: "retry" }), []),
     enterByHand: useCallback(() => dispatch({ type: "enter-by-hand" }), []),
+    startOver: useCallback(() => dispatch({ type: "start-over" }), []),
     editField: useCallback(
       (proposalId: string, field: string, value: unknown) =>
         dispatch({ type: "edit-field", proposalId, field, value }),

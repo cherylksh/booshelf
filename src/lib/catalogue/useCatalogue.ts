@@ -24,6 +24,8 @@ export interface UseCatalogue {
   addManualItem: (input: ManualItemInput) => Promise<ItemUnit>;
   addItemFromExtraction: (input: ExtractionInput, sourceId: string) => Promise<ItemUnit>;
   confirmEdit: (itemId: string, field: EditableField, newValue: unknown) => Promise<ItemUnit>;
+  /** Delete one item (and its product and sources when unused elsewhere). */
+  removeItem: (itemId: string) => Promise<void>;
   /** Persist pasted receipt text as a `receipt` Source (no items or products). */
   saveReceiptSource: (text: string) => Promise<Source>;
   /** Persist one Item_Unit that references an existing Product. */
@@ -123,6 +125,7 @@ export function useCatalogue(store?: CatalogueStore): UseCatalogue {
       (itemId, field, newValue) => run((s) => s.confirmEdit(itemId, field, newValue), true),
       [run],
     ),
+    removeItem: useCallback((itemId) => run((s) => s.removeItem(itemId), true), [run]),
     saveReceiptSource: useCallback((text) => run((s) => s.saveReceiptSource(text), true), [run]),
     addSiblingUnit: useCallback(
       (productId, input, sourceId) => run((s) => s.addSiblingUnit(productId, input, sourceId), true),

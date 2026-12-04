@@ -7,7 +7,7 @@ interface CallNumberProps {
 export function CallNumber({ value, className = "" }: CallNumberProps) {
   return (
     <span
-      className={`font-mono text-sm font-bold uppercase tracking-widest text-stone-900 ${className}`}
+      className={`font-typewriter text-sm font-bold uppercase tracking-normal text-cat-ink ${className}`}
       aria-label={`Call number ${value}`}
     >
       {value}

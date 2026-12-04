@@ -13,11 +13,13 @@ export function MailboxCard() {
   return (
     <section
       aria-labelledby={titleId}
-      className="rounded-sm border border-dashed border-stone-500 bg-amber-50 p-4 font-mono text-sm text-stone-900"
+      className="rounded-[4px] border border-[#bfb9ae] bg-[#e3e0d8] px-6 py-[22px] text-[13px] leading-[1.4] text-[#5d5a53]"
     >
-      <h2 id={titleId} className="mb-2 text-lg font-bold">
+      <p className="mb-3 whitespace-pre font-typewriter text-[11px] font-bold">{"✉  NOT AVAILABLE YET"}</p>
+      <h2 id={titleId} className="mb-3 font-display text-xl font-normal">
         Connect your mailbox (coming soon)
       </h2>
+      <p className="mb-2">One day, receipts can find their own way here. For now, paste them above.</p>
       <p>
         Reading purchase-confirmation emails automatically is planned, but it is not available yet. When it
         arrives, a connected mailbox would feed the same intake pipeline as the receipt text you paste today.
@@ -27,11 +29,11 @@ export function MailboxCard() {
         aria-disabled="true"
         aria-describedby={noteId}
         onClick={(e) => e.preventDefault()}
-        className="mt-3 cursor-not-allowed border border-stone-400 bg-stone-200 px-3 py-1 text-stone-600"
+        className="mt-3 cursor-not-allowed rounded-[3px] border border-[#bfb9ae] bg-[#d6d2c8] px-4 py-[10px] text-[13px] font-bold text-[#5d5a53]"
       >
         Connect mailbox (not available yet)
       </button>
-      <p id={noteId} className="mt-1 text-xs text-stone-600">
+      <p id={noteId} className="mt-2 text-xs text-[#5d5a53]">
         This button is disabled. Paste receipt text above instead.
       </p>
     </section>

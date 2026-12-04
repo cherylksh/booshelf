@@ -134,10 +134,10 @@ export function CategoryPicker({ catalogue, value, onChange, error, id, disabled
           setOpen(true);
         }}
         onKeyDown={onKeyDown}
-        className="w-full border border-stone-500 bg-white p-2 text-stone-900"
+        className="w-full rounded-[3px] border border-cat-field bg-[#fffcf3] p-2 text-cat-ink"
       />
       {shownCode ? (
-        <span data-testid="category-code" className="mt-1 block text-xs text-stone-600">
+        <span data-testid="category-code" className="mt-1 block text-xs text-cat-muted">
           Call number prefix: {shownCode}
         </span>
       ) : null}
@@ -146,7 +146,7 @@ export function CategoryPicker({ catalogue, value, onChange, error, id, disabled
         role="listbox"
         aria-label="Categories"
         hidden={!open}
-        className="absolute z-10 mt-1 max-h-48 w-full overflow-auto border border-stone-500 bg-white text-sm shadow"
+        className="absolute z-10 mt-1 max-h-48 w-full overflow-auto border border-cat-field bg-cat-card text-sm text-cat-ink shadow"
       >
         {open
           ? rows.map((row, i) => (
@@ -160,7 +160,7 @@ export function CategoryPicker({ catalogue, value, onChange, error, id, disabled
                 onClick={() => choose(row.option.name)}
                 onMouseEnter={() => setActive(i)}
                 className={`flex cursor-pointer justify-between px-2 py-1 ${
-                  i === activeIndex ? "bg-stone-900 text-white" : "text-stone-900"
+                  i === activeIndex ? "bg-cat-green text-[#fff9eb]" : "text-cat-ink"
                 }`}
               >
                 <span>{row.isCreate ? `Create "${row.option.name}"` : row.option.name}</span>
@@ -168,7 +168,7 @@ export function CategoryPicker({ catalogue, value, onChange, error, id, disabled
               </li>
             ))
           : null}
-        {open && rows.length === 0 ? <li className="px-2 py-1 text-stone-500">Type to create a category</li> : null}
+        {open && rows.length === 0 ? <li className="px-2 py-1 text-cat-muted">Type to create a category</li> : null}
       </ul>
       {error ? (
         <span id={errorId} role="alert" className="mt-1 block text-sm text-red-800">

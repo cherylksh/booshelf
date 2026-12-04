@@ -1,8 +1,98 @@
 {
-  "sample-data": {
-    "sourceId": "sample-data",
+  "sample-receipt-kit-0001": {
+    "sourceId": "sample-receipt-kit-0001",
     "type": "sample-data",
-    "text": "Made-up sample item bundled with Booshelf. Not a real receipt.",
-    "createdAt": "2025-01-01T09:00:00.000Z"
+    "text": "*** SAMPLE RECEIPT ***\nNOT A REAL PURCHASE\n\nHOLLOW LANE HOMEWARES\n14 MAR 2024  ·  SAMPLE-0001\n\nCAST IRON PAN 26CM          £32.00\nTOTAL                       £32.00\n\nMade-up receipt bundled with Booshelf\nso you can try the app.",
+    "createdAt": "2024-03-14T10:00:00.000Z"
+  },
+  "sample-receipt-kit-0002": {
+    "sourceId": "sample-receipt-kit-0002",
+    "type": "sample-data",
+    "text": "*** SAMPLE RECEIPT ***\nNOT A REAL PURCHASE\n\nHOLLOW LANE HOMEWARES\n14 MAR 2024  ·  SAMPLE-0002\n\nCHEFS KNIFE 20CM            £45.00\nTOTAL                       £45.00\n\nMade-up receipt bundled with Booshelf\nso you can try the app.",
+    "createdAt": "2024-03-14T10:00:00.000Z"
+  },
+  "sample-receipt-kit-0003": {
+    "sourceId": "sample-receipt-kit-0003",
+    "type": "sample-data",
+    "text": "*** SAMPLE RECEIPT ***\nNOT A REAL PURCHASE\n\nBRIGHTWICK APPLIANCES\n02 NOV 2023  ·  SAMPLE-0003\n\nCOUNTERTOP BLENDER 1.5L     £59.99\nTOTAL                       £59.99\n\nMade-up receipt bundled with Booshelf\nso you can try the app.",
+    "createdAt": "2023-11-02T10:00:00.000Z"
+  },
+  "sample-receipt-kit-0004": {
+    "sourceId": "sample-receipt-kit-0004",
+    "type": "sample-data",
+    "text": "*** SAMPLE RECEIPT ***\nNOT A REAL PURCHASE\n\nBRIGHTWICK APPLIANCES\n21 JUN 2024  ·  SAMPLE-0004\n\nELECTRIC KETTLE 1.7L        £27.50\nTOTAL                       £27.50\n\nMade-up receipt bundled with Booshelf\nso you can try the app.",
+    "createdAt": "2024-06-21T10:00:00.000Z"
+  },
+  "sample-receipt-tol-0001": {
+    "sourceId": "sample-receipt-tol-0001",
+    "type": "sample-data",
+    "text": "*** SAMPLE RECEIPT ***\nNOT A REAL PURCHASE\n\nOAKFIELD HARDWARE\n09 AUG 2022  ·  SAMPLE-0005\n\nHAND SAW 500MM              £18.00\nTOTAL                       £18.00\n\nMade-up receipt bundled with Booshelf\nso you can try the app.",
+    "createdAt": "2022-08-09T10:00:00.000Z"
+  },
+  "sample-receipt-tol-0002": {
+    "sourceId": "sample-receipt-tol-0002",
+    "type": "sample-data",
+    "text": "*** SAMPLE RECEIPT ***\nNOT A REAL PURCHASE\n\nOAKFIELD HARDWARE\n09 AUG 2022  ·  SAMPLE-0006\n\nSCREWDRIVER SET 12PC        £22.00\nTOTAL                       £22.00\n\nMade-up receipt bundled with Booshelf\nso you can try the app.",
+    "createdAt": "2022-08-09T10:00:00.000Z"
+  },
+  "sample-receipt-tol-0003": {
+    "sourceId": "sample-receipt-tol-0003",
+    "type": "sample-data",
+    "text": "*** SAMPLE RECEIPT ***\nNOT A REAL PURCHASE\n\nOAKFIELD HARDWARE\n15 APR 2023  ·  SAMPLE-0007\n\nCLAW HAMMER 16OZ            £14.50\nTOTAL                       £14.50\n\nMade-up receipt bundled with Booshelf\nso you can try the app.",
+    "createdAt": "2023-04-15T10:00:00.000Z"
+  },
+  "sample-receipt-out-0001": {
+    "sourceId": "sample-receipt-out-0001",
+    "type": "sample-data",
+    "text": "*** SAMPLE RECEIPT ***\nNOT A REAL PURCHASE\n\nFAR RIDGE OUTDOOR CO.\n27 MAY 2023  ·  SAMPLE-0008\n\nTWO-PERSON TENT            £129.00\nTOTAL                      £129.00\n\nMade-up receipt bundled with Booshelf\nso you can try the app.",
+    "createdAt": "2023-05-27T10:00:00.000Z"
+  },
+  "sample-receipt-out-0002": {
+    "sourceId": "sample-receipt-out-0002",
+    "type": "sample-data",
+    "text": "*** SAMPLE RECEIPT ***\nNOT A REAL PURCHASE\n\nFAR RIDGE OUTDOOR CO.\n27 MAY 2023  ·  SAMPLE-0009\n\nSLEEPING BAG 3-SEASON       £64.00\nTOTAL                       £64.00\n\nMade-up receipt bundled with Booshelf\nso you can try the app.",
+    "createdAt": "2023-05-27T10:00:00.000Z"
+  },
+  "sample-receipt-out-0003": {
+    "sourceId": "sample-receipt-out-0003",
+    "type": "sample-data",
+    "text": "*** SAMPLE RECEIPT ***\nNOT A REAL PURCHASE\n\nSPOKE & LANTERN CYCLES\n04 SEP 2021  ·  SAMPLE-0010\n\nCOMMUTER BICYCLE M         £420.00\nTOTAL                      £420.00\n\nMade-up receipt bundled with Booshelf\nso you can try the app.",
+    "createdAt": "2021-09-04T10:00:00.000Z"
+  },
+  "sample-receipt-clo-0001": {
+    "sourceId": "sample-receipt-clo-0001",
+    "type": "sample-data",
+    "text": "*** SAMPLE RECEIPT ***\nNOT A REAL PURCHASE\n\nCOBBLE ROW FOOTWEAR\n18 OCT 2022  ·  SAMPLE-0011\n\nLEATHER BOOTS UK 7          £95.00\nTOTAL                       £95.00\n\nMade-up receipt bundled with Booshelf\nso you can try the app.",
+    "createdAt": "2022-10-18T10:00:00.000Z"
+  },
+  "sample-receipt-clo-0002": {
+    "sourceId": "sample-receipt-clo-0002",
+    "type": "sample-data",
+    "text": "*** SAMPLE RECEIPT ***\nNOT A REAL PURCHASE\n\nFERNMOOR KNITWEAR\n03 DEC 2021  ·  SAMPLE-0012\n\nWOOL JUMPER M               £58.00\nTOTAL                       £58.00\n\nMade-up receipt bundled with Booshelf\nso you can try the app.",
+    "createdAt": "2021-12-03T10:00:00.000Z"
+  },
+  "sample-receipt-bok-0001": {
+    "sourceId": "sample-receipt-bok-0001",
+    "type": "sample-data",
+    "text": "*** SAMPLE RECEIPT ***\nNOT A REAL PURCHASE\n\nTHE LAMPLIT PAGE BOOKS\n20 JAN 2024  ·  SAMPLE-0013\n\nPAPERBACK NOVEL              £9.99\nTOTAL                        £9.99\n\nMade-up receipt bundled with Booshelf\nso you can try the app.",
+    "createdAt": "2024-01-20T10:00:00.000Z"
+  },
+  "sample-receipt-ele-0001": {
+    "sourceId": "sample-receipt-ele-0001",
+    "type": "sample-data",
+    "text": "*** SAMPLE RECEIPT ***\nNOT A REAL PURCHASE\n\nBRIGHTWICK APPLIANCES\n11 FEB 2023  ·  SAMPLE-0014\n\nWIRED HEADPHONES            £24.99\nTOTAL                       £24.99\n\nMade-up receipt bundled with Booshelf\nso you can try the app.",
+    "createdAt": "2023-02-11T10:00:00.000Z"
+  },
+  "sample-receipt-ele-0002": {
+    "sourceId": "sample-receipt-ele-0002",
+    "type": "sample-data",
+    "text": "*** SAMPLE RECEIPT ***\nNOT A REAL PURCHASE\n\nOAKFIELD HARDWARE\n30 SEP 2024  ·  SAMPLE-0015\n\nRECHARGEABLE TORCH          £19.50\nTOTAL                       £19.50\n\nMade-up receipt bundled with Booshelf\nso you can try the app.",
+    "createdAt": "2024-09-30T10:00:00.000Z"
+  },
+  "sample-receipt-hob-0001": {
+    "sourceId": "sample-receipt-hob-0001",
+    "type": "sample-data",
+    "text": "*** SAMPLE RECEIPT ***\nNOT A REAL PURCHASE\n\nGAMESKEEP TOYS\n17 DEC 2022  ·  SAMPLE-0016\n\nFAMILY BOARD GAME           £34.00\nTOTAL                       £34.00\n\nMade-up receipt bundled with Booshelf\nso you can try the app.",
+    "createdAt": "2022-12-17T10:00:00.000Z"
   }
 }

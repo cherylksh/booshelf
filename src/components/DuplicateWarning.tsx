@@ -22,8 +22,8 @@ function formatCreatedAt(iso: string): string {
  */
 export function DuplicateWarning({ duplicateOf, onImportAnyway, onCancel }: DuplicateWarningProps) {
   return (
-    <div role="alert" className="rounded-sm border border-red-700 bg-amber-50 p-4 font-mono text-sm text-stone-900">
-      <h2 className="mb-2 border-b-2 border-red-700 pb-1 text-lg font-bold">This receipt looks familiar</h2>
+    <div role="alert" className="rounded-[4px] border border-red-700 bg-cat-card p-6 font-typewriter text-sm text-cat-ink">
+      <h2 className="mb-3 border-b border-cat-rule pb-2 font-display text-[22px] font-normal leading-[1.4]">This receipt looks familiar</h2>
       <p>
         It matches receipt <strong data-testid="duplicate-source-id">{duplicateOf.sourceId}</strong>, saved on{" "}
         <time data-testid="duplicate-created-at" dateTime={duplicateOf.createdAt}>
@@ -31,14 +31,14 @@ export function DuplicateWarning({ duplicateOf, onImportAnyway, onCancel }: Dupl
         </time>
         . Importing it again may add the same items twice.
       </p>
-      <div className="mt-3 flex justify-end gap-2">
-        <button type="button" onClick={onCancel} className="border border-stone-500 px-3 py-1">
+      <div className="mt-4 flex justify-start gap-2">
+        <button type="button" onClick={onCancel} className="rounded-[3px] border border-cat-field bg-cat-card px-4 py-[10px] text-[13px] font-bold text-cat-ink">
           Cancel
         </button>
         <button
           type="button"
           onClick={onImportAnyway}
-          className="border border-stone-900 bg-stone-900 px-3 py-1 text-white"
+          className="rounded-[3px] border border-cat-green bg-cat-green px-4 py-[10px] text-[13px] font-bold text-[#fff9eb] disabled:opacity-60"
         >
           Import anyway
         </button>

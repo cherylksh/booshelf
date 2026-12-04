@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CardDrawer } from "../components/CardDrawer";
-import { CatalogueExportError, CatalogueStorageError } from "../lib/catalogue/types";
-import { useCatalogue } from "../lib/catalogue/useCatalogue";
+import { CardDrawer } from "../../components/CardDrawer";
+import { SiteFooter } from "../../components/SiteFooter";
+import { SiteNav } from "../../components/SiteNav";
+import { CatalogueExportError, CatalogueStorageError } from "../../lib/catalogue/types";
+import { useCatalogue } from "../../lib/catalogue/useCatalogue";
 
 function downloadBytes(bytes: Uint8Array, filename: string) {
   const blob = new Blob([bytes as BlobPart], { type: "application/zip" });
@@ -39,77 +41,95 @@ export default function HomePage() {
     }
   }
 
+  const buttonBase =
+    "rounded-[4px] border px-[18px] py-[13px] text-sm font-bold leading-[1.4] focus:outline-none focus-visible:ring-2 focus-visible:ring-cat-green focus-visible:ring-offset-2 focus-visible:ring-offset-cat-page";
+  const secondary = `${buttonBase} border-cat-field bg-cat-card text-cat-ink hover:bg-white`;
+  const actions = (
+    <>
+      <Link
+        href="/add"
+        className={`${buttonBase} border-cat-green bg-cat-green text-[#fff9eb] hover:bg-[#3a5d4d]`}
+      >
+        Add receipts
+      </Link>
+      <Link href="/" className={secondary}>
+        Ask the librarian
+      </Link>
+      <button
+        type="button"
+        onClick={handleExport}
+        disabled={exporting || !catalogue}
+        className={`${secondary} disabled:cursor-not-allowed disabled:opacity-50`}
+      >
+        {exporting ? "Exporting…" : "Export ZIP"}
+      </button>
+    </>
+  );
+
   return (
-    <main className="mx-auto max-w-5xl p-6">
-      <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-mono text-3xl font-bold text-stone-900">Booshelf catalogue</h1>
-        <div className="flex flex-wrap items-center gap-3">
-          <Link
-            href="/add"
-            className="rounded-sm border border-stone-700 bg-white px-4 py-2 font-mono text-sm font-semibold text-stone-900 hover:bg-amber-50"
+    <div className="flex min-h-screen flex-col bg-cat-page text-cat-ink">
+      <SiteNav />
+      <main className="flex flex-1 flex-col gap-7 px-6 pb-8 pt-10 md:px-14">
+        <header className="flex flex-wrap items-center justify-between gap-5">
+          <div className="flex flex-col gap-[6px] leading-[1.4]">
+            <p className="font-typewriter text-xs font-bold text-cat-muted">YOUR HOUSEHOLD, CATALOGUED</p>
+            <h1 className="font-display text-4xl font-normal text-cat-ink">Good things, already here.</h1>
+            <p className="text-[15px] text-cat-muted">Find it. Care for it. Put it to use.</p>
+          </div>
+          <div className="flex flex-col gap-[5px] leading-[1.4] md:text-right">
+            <p className="font-typewriter text-xs font-bold text-cat-muted">EST. 2026</p>
+            <p className="font-display text-[15px] text-cat-ink">The household collection</p>
+          </div>
+        </header>
+        {storageError && (
+          <div
+            role="alert"
+            className="flex items-start justify-between gap-3 rounded-sm border border-red-700 bg-red-50 p-3 font-typewriter text-sm text-red-900"
           >
-            Add receipts
-          </Link>
-          <Link
-            href="/ask"
-            className="rounded-sm border border-stone-700 bg-white px-4 py-2 font-mono text-sm font-semibold text-stone-900 hover:bg-amber-50"
+            <span>
+              Your changes couldn&apos;t be saved — try again or check browser storage settings.
+            </span>
+            <button
+              type="button"
+              onClick={dismissStorageError}
+              aria-label="Dismiss storage error"
+              className="font-semibold underline"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
+        {exportFailed && (
+          <div
+            role="alert"
+            className="flex items-start justify-between gap-3 rounded-sm border border-red-700 bg-red-50 p-3 font-typewriter text-sm text-red-900"
           >
-            Ask the librarian
-          </Link>
-          <button
-            type="button"
-            onClick={handleExport}
-            disabled={exporting || !catalogue}
-            className="rounded-sm border border-stone-700 bg-white px-4 py-2 font-mono text-sm font-semibold text-stone-900 hover:bg-amber-50 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {exporting ? "Exporting…" : "Export ZIP"}
-          </button>
-        </div>
-      </header>
-
-      {storageError && (
-        <div
-          role="alert"
-          className="mb-4 flex items-start justify-between gap-3 rounded-sm border border-red-700 bg-red-50 p-3 font-mono text-sm text-red-900"
-        >
-          <span>
-            Your changes couldn&apos;t be saved — try again or check browser storage settings.
-          </span>
-          <button
-            type="button"
-            onClick={dismissStorageError}
-            aria-label="Dismiss storage error"
-            className="font-semibold underline"
-          >
-            Dismiss
-          </button>
-        </div>
-      )}
-
-      {exportFailed && (
-        <div
-          role="alert"
-          className="mb-4 flex items-start justify-between gap-3 rounded-sm border border-red-700 bg-red-50 p-3 font-mono text-sm text-red-900"
-        >
-          <span>The export failed. No file was downloaded.</span>
-          <button
-            type="button"
-            onClick={handleExport}
-            disabled={exporting}
-            className="font-semibold underline disabled:opacity-50"
-          >
-            Retry export
-          </button>
-        </div>
-      )}
-
-      {loading && !catalogue ? (
-        <p className="font-mono text-stone-700">Loading the drawer…</p>
-      ) : catalogue ? (
-        <CardDrawer catalogue={catalogue} />
-      ) : (
-        <p className="font-mono text-stone-700">The catalogue could not be loaded.</p>
-      )}
-    </main>
+            <span>The export failed. No file was downloaded.</span>
+            <button
+              type="button"
+              onClick={handleExport}
+              disabled={exporting}
+              className="font-semibold underline disabled:opacity-50"
+            >
+              Retry export
+            </button>
+          </div>
+        )}
+        {loading && !catalogue ? (
+          <>
+            <div className="flex flex-wrap gap-3">{actions}</div>
+            <p className="font-typewriter text-cat-muted">Loading the drawer…</p>
+          </>
+        ) : catalogue ? (
+          <CardDrawer catalogue={catalogue} actions={actions} />
+        ) : (
+          <>
+            <div className="flex flex-wrap gap-3">{actions}</div>
+            <p className="font-typewriter text-cat-muted">The catalogue could not be loaded.</p>
+          </>
+        )}
+      </main>
+      <SiteFooter />
+    </div>
   );
 }

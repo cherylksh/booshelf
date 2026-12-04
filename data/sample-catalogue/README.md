@@ -1,6 +1,6 @@
 # Sample catalogue
 
-Made-up items for trying the librarian by hand. Every Item_Unit has Source_ID `sample-data` (see `sources.json`) and `confirmed` Provenance. Nothing here is a real receipt.
+Made-up items for trying the librarian by hand. Every Item_Unit has `confirmed` Provenance and its own placeholder receipt in `sources.json`, with Source_ID `sample-receipt-<call number>` (e.g. `sample-receipt-kit-0001`) and type `sample-data`. Each receipt starts with "*** SAMPLE RECEIPT *** / NOT A REAL PURCHASE". The shop names, prices and receipt numbers are invented. Nothing here is a real receipt.
 
 ## Scenarios (Requirement 12)
 

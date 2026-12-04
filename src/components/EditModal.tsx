@@ -130,22 +130,22 @@ export function EditModal({ item, field, onConfirm, onClose }: EditModalProps) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#302a23]/50 p-4">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="w-full max-w-md rounded-sm border border-stone-500 bg-amber-50 p-4 font-mono shadow-xl"
+        className="w-full max-w-md rounded-[3px] border border-cat-edge bg-cat-card px-6 pb-6 pt-[22px] text-cat-ink shadow-[0_8px_24px_rgba(38,20,10,0.3)]"
       >
-        <h2 id={titleId} className="mb-3 border-b-2 border-red-700 pb-1 text-lg font-bold text-stone-900">
+        <h2 id={titleId} className="mb-4 border-b border-cat-rule pb-3 font-display text-[23px] font-normal leading-[1.4] text-cat-ink">
           {step === "edit" ? `Edit ${label.toLowerCase()}` : `Confirm ${label.toLowerCase()} change`}
         </h2>
 
         {step === "edit" ? (
           <form onSubmit={submit} noValidate>
             <fieldset disabled={busy} className="space-y-3">
-              <label className="block text-sm text-stone-700">
-                <span className="mb-1 block uppercase tracking-wide">{label}</span>
+              <label className="block">
+                <span className="mb-2 block font-typewriter text-xs font-bold uppercase text-cat-muted">{label}</span>
                 {field === "ownerLabel" || field === "status" ? (
                   <select
                     ref={(el) => {
@@ -155,7 +155,7 @@ export function EditModal({ item, field, onConfirm, onClose }: EditModalProps) {
                     onChange={(e) => setDraft(e.target.value)}
                     aria-invalid={error ? true : undefined}
                     aria-describedby={error ? errorId : undefined}
-                    className="w-full border border-stone-500 bg-white p-2 text-stone-900"
+                    className="w-full rounded-[4px] border border-cat-field bg-white px-[14px] py-[10px] text-[15px] text-cat-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-cat-green"
                   >
                     {(field === "ownerLabel" ? OWNER_OPTIONS : STATUS_OPTIONS).map((o) => (
                       <option key={o.value} value={o.value}>
@@ -173,20 +173,20 @@ export function EditModal({ item, field, onConfirm, onClose }: EditModalProps) {
                     onChange={(e) => setDraft(e.target.value)}
                     aria-invalid={error ? true : undefined}
                     aria-describedby={error ? errorId : undefined}
-                    className="w-full border border-stone-500 bg-white p-2 text-stone-900"
+                    className="w-full rounded-[4px] border border-cat-field bg-white px-[14px] py-[10px] text-[15px] text-cat-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-cat-green"
                   />
                 )}
               </label>
               {error ? (
-                <p id={errorId} role="alert" className="text-sm text-red-800">
+                <p id={errorId} role="alert" className="text-sm text-[#833a2d]">
                   {error}
                 </p>
               ) : null}
-              <div className="flex justify-end gap-2">
-                <button type="button" onClick={onClose} className="border border-stone-500 px-3 py-1 text-sm">
+              <div className="flex justify-end gap-3 pt-2">
+                <button type="button" onClick={onClose} className="rounded-[4px] border border-cat-field bg-cat-card px-[18px] py-[10px] text-sm font-bold text-cat-ink hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cat-green">
                   Cancel
                 </button>
-                <button type="submit" className="border border-stone-900 bg-stone-900 px-3 py-1 text-sm text-white">
+                <button type="submit" className="rounded-[4px] border border-cat-green bg-cat-green px-[18px] py-[10px] text-sm font-bold text-[#fff9eb] hover:bg-[#3a5d4d] focus:outline-none focus-visible:ring-2 focus-visible:ring-cat-green focus-visible:ring-offset-2">
                   Review change
                 </button>
               </div>
@@ -194,44 +194,44 @@ export function EditModal({ item, field, onConfirm, onClose }: EditModalProps) {
           </form>
         ) : (
           <fieldset disabled={busy} className="space-y-3">
-            <dl className="space-y-1 text-sm">
+            <dl className="space-y-2 text-[15px]">
               <div className="flex gap-3">
-                <dt className="w-16 uppercase tracking-wide text-stone-600">Before</dt>
-                <dd data-testid="edit-before" className="text-stone-900">
+                <dt className="w-16 font-typewriter text-xs font-bold uppercase leading-[1.6] text-cat-muted">Before</dt>
+                <dd data-testid="edit-before" className="text-cat-ink">
                   {displayValue(field, before)}
                 </dd>
               </div>
               <div className="flex gap-3">
-                <dt className="w-16 uppercase tracking-wide text-stone-600">After</dt>
-                <dd data-testid="edit-after" className="font-bold text-stone-900">
+                <dt className="w-16 font-typewriter text-xs font-bold uppercase leading-[1.6] text-cat-muted">After</dt>
+                <dd data-testid="edit-after" className="font-bold text-cat-ink">
                   {displayValue(field, value)}
                 </dd>
               </div>
             </dl>
-            <p className="text-xs text-stone-600">Saving marks this fact as confirmed.</p>
+            <p className="font-typewriter text-xs text-cat-muted">Saving marks this fact as confirmed.</p>
             {error ? (
-              <p role="alert" className="text-sm text-red-800">
+              <p role="alert" className="text-sm text-[#833a2d]">
                 {error}
               </p>
             ) : null}
-            <div className="flex justify-end gap-2">
+            <div className="flex justify-end gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => {
                   setError(null);
                   setStep("edit");
                 }}
-                className="border border-stone-500 px-3 py-1 text-sm"
+                className="rounded-[4px] border border-cat-field bg-cat-card px-[18px] py-[10px] text-sm font-bold text-cat-ink hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cat-green"
               >
                 Back
               </button>
-              <button type="button" onClick={onClose} className="border border-stone-500 px-3 py-1 text-sm">
+              <button type="button" onClick={onClose} className="rounded-[4px] border border-cat-field bg-cat-card px-[18px] py-[10px] text-sm font-bold text-cat-ink hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cat-green">
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={() => void confirm()}
-                className="border border-stone-900 bg-stone-900 px-3 py-1 text-sm text-white"
+                className="rounded-[4px] border border-cat-green bg-cat-green px-[18px] py-[10px] text-sm font-bold text-[#fff9eb] hover:bg-[#3a5d4d] focus:outline-none focus-visible:ring-2 focus-visible:ring-cat-green focus-visible:ring-offset-2"
               >
                 {busy ? "Saving…" : "Confirm"}
               </button>

@@ -7,6 +7,7 @@ import {
   addManualItem as addManualItemRule,
   addSiblingUnit as addSiblingUnitRule,
   applyConfirmedEdit,
+  removeItem as removeItemRule,
   getCandidateItems,
   saveSource as saveSourceRule,
 } from "./rules";
@@ -143,6 +144,15 @@ export class CatalogueStore {
     return item;
   }
 
+  /** Delete one item, plus its product and sources when nothing else uses them. */
+  async removeItem(itemId: string): Promise<void> {
+    await this.transact((base) => {
+      if (!base.items.some((i) => i.itemId === itemId)) {
+        throw new CatalogueValidationError(`No item with itemId "${itemId}"`);
+      }
+      return { next: removeItemRule(base, itemId), result: undefined, write: true };
+    });
+  }
   async search(query: string): Promise<ItemUnit[]> {
     const cat = await this.getCatalogue();
     return filterItems(cat.items, cat.products, query);

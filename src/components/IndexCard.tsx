@@ -1,20 +1,27 @@
 import type { ItemUnit, Product, Status } from "../lib/catalogue/types";
 import { CallNumber } from "./CallNumber";
 
-const STATUS_DISPLAY: Record<Status, { label: string; icon: string }> = {
-  owned: { label: "Owned", icon: "✔" },
-  "lent-out": { label: "Lent out", icon: "↗" },
-  broken: { label: "Broken", icon: "✖" },
-  gone: { label: "Gone", icon: "∅" },
+const STATUS_DISPLAY: Record<Status, { label: string; icon: string; tone: string }> = {
+  owned: { label: "Owned", icon: "✓", tone: "bg-[#e3e9db] text-[#344631]" },
+  "lent-out": { label: "Lent out", icon: "↗", tone: "bg-[#ece2cb] text-[#68501e]" },
+  broken: { label: "Broken", icon: "!", tone: "bg-[#f1ddd5] text-[#833a2d]" },
+  gone: { label: "Gone", icon: "−", tone: "bg-[#e4e0d8] text-[#514c43]" },
 };
 
 /** Status badge: always text plus icon, never colour alone. */
 export function StatusBadge({ status }: { status: Status }) {
-  const { label, icon } = STATUS_DISPLAY[status];
+  const { label, icon, tone } = STATUS_DISPLAY[status];
   return (
-    <span className="inline-flex items-center gap-1 rounded border border-stone-700 bg-white px-2 py-0.5 font-mono text-xs font-semibold text-stone-900">
-      <span aria-hidden="true">{icon}</span>
-      <span>Status: {label}</span>
+    <span
+      className={`inline-flex shrink-0 items-center gap-[7px] whitespace-nowrap rounded-[3px] px-[10px] py-[5px] font-bold ${tone}`}
+    >
+      <span aria-hidden="true" className="text-[13px]">
+        {icon}
+      </span>
+      <span className="text-xs">
+        <span className="sr-only">Status: </span>
+        {label}
+      </span>
     </span>
   );
 }
@@ -28,26 +35,33 @@ interface IndexCardProps {
 
 /** One cream index card with a red header line (Requirements 5.5, 7.1, 7.2). */
 export function IndexCard({ item, product, className = "" }: IndexCardProps) {
+  const note = [item.ownerLabel.value, item.condition?.value]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <article
-      className={`flex aspect-[5/3] flex-col overflow-hidden rounded-sm border border-stone-400 bg-amber-50 shadow-md ${className}`}
+      className={`flex min-h-[230px] flex-col gap-3 rounded-[3px] border border-cat-edge bg-cat-card px-[22px] pb-[18px] pt-[17px] shadow-[0_4px_5px_rgba(38,20,10,0.22)] ${className}`}
     >
-      <header className="flex items-start justify-between gap-2 border-b-2 border-red-700 px-3 pb-1 pt-2">
-        <span className="font-mono text-xs uppercase tracking-wide text-stone-700">Booshelf</span>
-        <CallNumber value={item.callNumber} />
+      <header className="flex items-center gap-2">
+        <CallNumber value={item.callNumber} className="flex-1" />
+        <StatusBadge status={item.status.value} />
       </header>
-      <div className="flex flex-1 flex-col justify-between gap-2 px-3 py-2">
-        <div>
-          <h2 className="font-mono text-base font-bold leading-snug text-stone-900">
-            {product ? product.name.value : "Unknown product"}
-          </h2>
-          <p className="font-mono text-sm text-stone-700">
-            {product ? product.category.value : "Unknown category"}
-          </p>
-        </div>
-        <div>
-          <StatusBadge status={item.status.value} />
-        </div>
+      <div aria-hidden="true" className="h-px w-full bg-cat-rule" />
+      <h2 className="font-display text-[23px] font-normal leading-[1.4] text-cat-ink">
+        {product ? product.name.value : "Unknown product"}
+      </h2>
+      <p className="font-typewriter text-xs font-bold uppercase leading-[1.4] text-cat-muted">
+        {product ? product.category.value : "Unknown category"}
+      </p>
+      <div className="mt-auto flex flex-col gap-[5px] leading-[1.4]">
+        {item.status.value === "gone" ? (
+          <p className="text-sm text-cat-ink">No longer in the house</p>
+        ) : (
+          item.location && (
+            <p className="text-sm text-cat-ink first-letter:uppercase">{item.location.value}</p>
+          )
+        )}
+        <p className="font-typewriter text-xs text-cat-muted first-letter:uppercase">{note}</p>
       </div>
     </article>
   );

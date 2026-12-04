@@ -316,3 +316,24 @@ export function removeSource(cat: Catalogue, sourceId: string): Catalogue {
   const { [sourceId]: _removed, ...sources } = cat.sources;
   return validated({ ...cat, sources });
 }
+
+/**
+ * Delete one item. Its product is deleted too when no other item uses it, and
+ * so are its receipt or manual-entry sources that no other item references
+ * (sample data sources are kept). An unknown item id is a no-op.
+ */
+export function removeItem(cat: Catalogue, itemId: string): Catalogue {
+  const target = cat.items.find((i) => i.itemId === itemId);
+  if (!target) return cat;
+  const items = cat.items.filter((i) => i.itemId !== itemId);
+  const products = items.some((i) => i.productId === target.productId)
+    ? cat.products
+    : Object.fromEntries(Object.entries(cat.products).filter(([id]) => id !== target.productId));
+  const stillUsed = new Set(items.flatMap((i) => i.sourceIds));
+  const sources = Object.fromEntries(
+    Object.entries(cat.sources).filter(
+      ([id, s]) => !target.sourceIds.includes(id) || stillUsed.has(id) || s.type === "sample-data",
+    ),
+  );
+  return validated({ items, products, sources });
+}

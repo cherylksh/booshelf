@@ -8,6 +8,13 @@ export const OUTCOME_BADGE_TEXT: Record<Outcome, string> = {
   "check-first": "Check first",
 };
 
+/** Decorative icon per Outcome; the text label carries the meaning. */
+const OUTCOME_ICON: Record<Outcome, string> = {
+  "use-existing": "✓",
+  "care-repair": "✚",
+  buy: "¤",
+  "check-first": "!",
+};
 interface OutcomeBadgeProps {
   outcome: Outcome;
   className?: string;
@@ -20,9 +27,10 @@ interface OutcomeBadgeProps {
 export function OutcomeBadge({ outcome, className = "" }: OutcomeBadgeProps) {
   return (
     <span
-      className={`inline-block rounded-sm border border-stone-900 px-2 py-0.5 font-mono text-sm font-bold uppercase tracking-widest text-stone-900 ${className}`}
+      className={`inline-flex items-center gap-2 self-start rounded-[3px] bg-[#ecddad] px-3 py-[7px] text-[13px] font-bold leading-[1.45] text-[#62481c] ${className}`}
     >
-      {OUTCOME_BADGE_TEXT[outcome]}
+      <span aria-hidden="true">{OUTCOME_ICON[outcome]}</span>
+      <span>{OUTCOME_BADGE_TEXT[outcome]}</span>
     </span>
   );
 }
