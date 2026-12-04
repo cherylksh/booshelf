@@ -1,5 +1,26 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "3.7 Write property test for uniqueness": {
+      "status": "passed",
+      "lastRunTimestamp": 1796354821144
+    },
+    "3.8 Write property test for source linkage": {
+      "status": "passed",
+      "lastRunTimestamp": 1796354938300
+    },
+    "3.11 Write property test for candidate filtering": {
+      "status": "passed",
+      "lastRunTimestamp": 1796355011193
+    },
+    "3.13 Write property test for identity stability": {
+      "status": "passed",
+      "lastRunTimestamp": 1796355067667
+    },
+    "5.7 Write property test for the round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1796355120379
+    }
+  },
   "executionHistory": {
     "1. Set up dependencies and test tooling": [
       {
@@ -335,6 +356,66 @@
         "executionId": "87982fd9-78a8-4f6c-adf4-0d19a3351a1c",
         "chatSessionId": "sess_759dac2f-6b0a-4317-a314-80ae53f24e8f",
         "timestamp": 1796313697806
+      }
+    ],
+    "3.7 Write property test for uniqueness": [
+      {
+        "executionId": "c47ea61a-93cb-4778-b760-706ab5771b6d",
+        "chatSessionId": "sess_fde676f5-922c-4372-bf18-f2eed61225e6",
+        "timestamp": 1796354753317
+      },
+      {
+        "executionId": "c47ea61a-93cb-4778-b760-706ab5771b6d",
+        "chatSessionId": "sess_fde676f5-922c-4372-bf18-f2eed61225e6",
+        "timestamp": 1796354831673
+      }
+    ],
+    "3.8 Write property test for source linkage": [
+      {
+        "executionId": "b8e53dc5-ec8b-4a72-9c75-5e225aea01f5",
+        "chatSessionId": "sess_88c29d0d-1161-40d4-8544-856027c8ae28",
+        "timestamp": 1796354843741
+      },
+      {
+        "executionId": "b8e53dc5-ec8b-4a72-9c75-5e225aea01f5",
+        "chatSessionId": "sess_88c29d0d-1161-40d4-8544-856027c8ae28",
+        "timestamp": 1796354948888
+      }
+    ],
+    "3.11 Write property test for candidate filtering": [
+      {
+        "executionId": "14af6347-ca37-4832-9fcb-bb16bebf0d0a",
+        "chatSessionId": "sess_bd54eb1c-2257-4993-9810-6bae7901bde5",
+        "timestamp": 1796354963602
+      },
+      {
+        "executionId": "14af6347-ca37-4832-9fcb-bb16bebf0d0a",
+        "chatSessionId": "sess_bd54eb1c-2257-4993-9810-6bae7901bde5",
+        "timestamp": 1796355020656
+      }
+    ],
+    "3.13 Write property test for identity stability": [
+      {
+        "executionId": "9eb42291-8b4c-4293-9d42-c48a0621407e",
+        "chatSessionId": "sess_e66ed2cb-8eb2-4f71-9a6a-2bb5669632fa",
+        "timestamp": 1796355033128
+      },
+      {
+        "executionId": "9eb42291-8b4c-4293-9d42-c48a0621407e",
+        "chatSessionId": "sess_e66ed2cb-8eb2-4f71-9a6a-2bb5669632fa",
+        "timestamp": 1796355075947
+      }
+    ],
+    "5.7 Write property test for the round trip": [
+      {
+        "executionId": "d6515888-3943-43dd-a6a7-09e56b3f782e",
+        "chatSessionId": "sess_89ef5c36-82d0-4627-921a-68ab11c99e97",
+        "timestamp": 1796355087866
+      },
+      {
+        "executionId": "d6515888-3943-43dd-a6a7-09e56b3f782e",
+        "chatSessionId": "sess_89ef5c36-82d0-4627-921a-68ab11c99e97",
+        "timestamp": 1796355129584
       }
     ]
   }

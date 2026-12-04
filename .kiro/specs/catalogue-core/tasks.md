@@ -62,12 +62,12 @@ Implementation is bottom-up in TypeScript. Pure, React-free logic in `src/lib/ca
     - File: `tests/catalogue/search.property.test.ts`; compare against a naive reference filter, with sizes up to 500
     - **Validates: Requirements 7.3, 7.4, 7.6**
 
-  - [ ]* 3.7 Write property test for uniqueness
+  - [x] 3.7 Write property test for uniqueness
     - **Property 3: Item_ID and Call_Number are unique within a catalogue**
     - File: `tests/catalogue/uniqueness.property.test.ts`
     - **Validates: Requirements 1.6, 1.7**
 
-  - [ ]* 3.8 Write property test for source linkage
+  - [x] 3.8 Write property test for source linkage
     - **Property 13: Every item always has at least one valid source reference**
     - File: `tests/catalogue/source-linkage.property.test.ts`; include `removeSource` in the operation sequences
     - **Validates: Requirements 3.1, 3.5, 11.2**
@@ -82,7 +82,7 @@ Implementation is bottom-up in TypeScript. Pure, React-free logic in `src/lib/ca
     - File: `tests/catalogue/provenance-paths.property.test.ts`
     - **Validates: Requirements 2.2, 2.3, 2.4**
 
-  - [ ]* 3.11 Write property test for candidate filtering
+  - [x] 3.11 Write property test for candidate filtering
     - **Property 9: Candidate lists never include "gone" items, and include every other item**
     - File: `tests/catalogue/candidates.property.test.ts`
     - **Validates: Requirements 5.3**
@@ -92,7 +92,7 @@ Implementation is bottom-up in TypeScript. Pure, React-free logic in `src/lib/ca
     - File: `tests/catalogue/not-keeping.property.test.ts`
     - **Validates: Requirements 5.4**
 
-  - [ ]* 3.13 Write property test for identity stability
+  - [x] 3.13 Write property test for identity stability
     - **Property 1: Identity is preserved under any sequence of edits**
     - File: `tests/catalogue/identity.property.test.ts`
     - **Validates: Requirements 1.1, 1.2, 1.4**
@@ -152,7 +152,7 @@ Implementation is bottom-up in TypeScript. Pure, React-free logic in `src/lib/ca
     - File: `tests/catalogue/export-sources.property.test.ts`; check that text-only sources become `.txt`
     - **Validates: Requirements 10.7, 10.8**
 
-  - [ ]* 5.7 Write property test for the round trip
+  - [x] 5.7 Write property test for the round trip
     - **Property 20: Export → import round trip is lossless**
     - File: `tests/catalogue/roundtrip.property.test.ts`
     - **Validates: Requirements 10.10, 11.1**
