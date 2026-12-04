@@ -180,6 +180,13 @@ export interface ExtractionInput {
   inferredFields?: Array<
     "name" | "category" | "careLinks" | "keywords" | "ownerLabel" | "status" | "condition" | "location"
   >;
+  /**
+   * Names of fields the user edited or confirmed before filing. These are
+   * stored as `confirmed`, taking precedence over `inferredFields`.
+   */
+  confirmedFields?: Array<
+    "name" | "category" | "careLinks" | "keywords" | "ownerLabel" | "status" | "condition" | "location"
+  >;
 }
 
 // ---------------------------------------------------------------------------

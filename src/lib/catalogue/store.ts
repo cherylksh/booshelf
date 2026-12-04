@@ -5,8 +5,10 @@ import { exportZip as exportCatalogueZip } from "./export";
 import {
   addItemFromExtraction as addItemFromExtractionRule,
   addManualItem as addManualItemRule,
+  addSiblingUnit as addSiblingUnitRule,
   applyConfirmedEdit,
   getCandidateItems,
+  saveSource as saveSourceRule,
 } from "./rules";
 import { filterItems } from "./search";
 import {
@@ -18,6 +20,7 @@ import {
   type ExtractionInput,
   type ItemUnit,
   type ManualItemInput,
+  type Source,
 } from "./types";
 
 export const DB_NAME = "booshelf";
@@ -105,6 +108,26 @@ export class CatalogueStore {
   async addItemFromExtraction(input: ExtractionInput, sourceId: string): Promise<ItemUnit> {
     return this.transact((base) => {
       const next = addItemFromExtractionRule(base, input, sourceId);
+      return { next, result: next, write: true };
+    }).then(lastItem);
+  }
+
+  /** Persist pasted receipt text as a `receipt` Source; creates no items or products. */
+  async saveReceiptSource(text: string): Promise<Source> {
+    return this.transact((base) => {
+      const { next, source } = saveSourceRule(base, text);
+      return { next, result: source, write: true };
+    });
+  }
+
+  /** Persist one Item_Unit that references an existing Product. */
+  async addSiblingUnit(
+    productId: string,
+    input: Parameters<typeof addSiblingUnitRule>[2],
+    sourceId: string,
+  ): Promise<ItemUnit> {
+    return this.transact((base) => {
+      const next = addSiblingUnitRule(base, productId, input, sourceId);
       return { next, result: next, write: true };
     }).then(lastItem);
   }

@@ -1,0 +1,539 @@
+{
+  "pbtResults": {
+    "4.2 Write property test for unit expansion": {
+      "status": "passed",
+      "lastRunTimestamp": 1796359461568
+    },
+    "7.4 Write property test for failure paths": {
+      "status": "passed",
+      "lastRunTimestamp": 1796365129580
+    },
+    "7.8 Write property test for duplicate handling": {
+      "status": "passed",
+      "lastRunTimestamp": 1796365131065
+    },
+    "12.2 Write property test for category prefix uniqueness": {
+      "status": "passed",
+      "lastRunTimestamp": 1796370409580
+    }
+  },
+  "executionHistory": {
+    "1.1 Add `saveSource` and `addSiblingUnit` to `src/lib/catalogue/rules.ts`": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357657275
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357667527
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357736116
+      }
+    ],
+    "1.2 Add `saveReceiptSource` and `addSiblingUnit` to `src/lib/catalogue/store.ts`": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357657363
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357742360
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796358730019
+      }
+    ],
+    "2.1 Create `src/lib/receipt-import/proposal.ts`": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357657418
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357742845
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796358730722
+      }
+    ],
+    "2.2 Create generators in `tests/receipt-import/arbitraries.ts`": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357657482
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796358741609
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796359244051
+      }
+    ],
+    "3.1 Create `src/lib/receipt-import/fingerprint.ts`": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357657519
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357743433
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796358728683
+      }
+    ],
+    "4.1 Create `src/lib/receipt-import/quantity.ts`": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357657592
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796358742425
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796359244389
+      }
+    ],
+    "4.2 Write property test for unit expansion": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357657683
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796359255941
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796359470939
+      }
+    ],
+    "5.1 Create `src/lib/receipt-import/proposal-view.ts`": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357657734
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796358743141
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796359244902
+      }
+    ],
+    "6. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357657780
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796359475803
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796361652280
+      }
+    ],
+    "7.1 Create `src/lib/receipt-import/pipeline.ts` (reducer only)": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357657816
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796361655914
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796362775202
+      }
+    ],
+    "7.2 Create `src/lib/receipt-import/filing.ts`": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357657867
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796361656721
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796362775960
+      }
+    ],
+    "7.4 Write property test for failure paths": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357657980
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796362780774
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796365142431
+      }
+    ],
+    "7.8 Write property test for duplicate handling": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357658029
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796362781553
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796365142877
+      }
+    ],
+    "8.1 Create `src/lib/receipt-import/extraction.ts` (server-only)": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357658079
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796361657445
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796362776571
+      }
+    ],
+    "8.2 Create `src/app/api/extract/route.ts`": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357658125
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796362782223
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796365141665
+      }
+    ],
+    "9. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357658167
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796365148306
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796365552730
+      }
+    ],
+    "10.1 Implement `useReceiptImport()` in `src/lib/receipt-import/pipeline.ts`": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357658261
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796365556674
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796366763414
+      }
+    ],
+    "10.2 Build the components": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357658313
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796365557251
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796366763849
+      }
+    ],
+    "10.3 Build the Add_Receipts_Screen in `src/app/add/page.tsx`": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357658361
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796366768294
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796366880808
+      }
+    ],
+    "10.4 Add the 'Add receipts' button to the Drawer_View in `src/app/page.tsx`": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357658401
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796366768977
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796366880913
+      }
+    ],
+    "11. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796357658446
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796366885326
+      },
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796366926006
+      }
+    ],
+    "3. Implement the receipt fingerprint": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796358729826
+      }
+    ],
+    "1. Extend catalogue-core with two additive functions": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796358730180
+      }
+    ],
+    "2. Define the Proposal schema and test generators": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796359244249
+      }
+    ],
+    "5. Implement the review projection and edits": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796359244956
+      }
+    ],
+    "4. Implement quantity expansion": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796359471074
+      }
+    ],
+    "8. Implement the Extraction_Service": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796365141844
+      }
+    ],
+    "7. Implement the pipeline reducer and filing logic": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796365142926
+      }
+    ],
+    "10. Build the hook and UI": [
+      {
+        "executionId": "b1cd27b1-4fdb-41b1-8fda-b62dc66cd6ef",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796366880959
+      }
+    ],
+    "12.1 Add `resolveCategoryCode(catalogue, category)` to `src/lib/catalogue/ids.ts` and use it when filing": [
+      {
+        "executionId": "753bfd36-a92a-40de-9c67-c0ae8d28360a",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796369845739
+      },
+      {
+        "executionId": "753bfd36-a92a-40de-9c67-c0ae8d28360a",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796369849954
+      },
+      {
+        "executionId": "753bfd36-a92a-40de-9c67-c0ae8d28360a",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796369912821
+      }
+    ],
+    "12.2 Write property test for category prefix uniqueness": [
+      {
+        "executionId": "753bfd36-a92a-40de-9c67-c0ae8d28360a",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796369845956
+      },
+      {
+        "executionId": "753bfd36-a92a-40de-9c67-c0ae8d28360a",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796369916301
+      },
+      {
+        "executionId": "753bfd36-a92a-40de-9c67-c0ae8d28360a",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796370419844
+      }
+    ],
+    "12.3 Create `src/lib/receipt-import/category-options.ts`": [
+      {
+        "executionId": "753bfd36-a92a-40de-9c67-c0ae8d28360a",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796369846011
+      },
+      {
+        "executionId": "753bfd36-a92a-40de-9c67-c0ae8d28360a",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796369916880
+      },
+      {
+        "executionId": "753bfd36-a92a-40de-9c67-c0ae8d28360a",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796370420375
+      }
+    ],
+    "12.5 Build `src/components/CategoryPicker.tsx` and use it in `ProposalCard` and `ManualEntryForm`": [
+      {
+        "executionId": "753bfd36-a92a-40de-9c67-c0ae8d28360a",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796369846070
+      },
+      {
+        "executionId": "753bfd36-a92a-40de-9c67-c0ae8d28360a",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796370425656
+      },
+      {
+        "executionId": "753bfd36-a92a-40de-9c67-c0ae8d28360a",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796370689963
+      }
+    ],
+    "13. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "753bfd36-a92a-40de-9c67-c0ae8d28360a",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796369846138
+      },
+      {
+        "executionId": "753bfd36-a92a-40de-9c67-c0ae8d28360a",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796370695440
+      },
+      {
+        "executionId": "753bfd36-a92a-40de-9c67-c0ae8d28360a",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796370740493
+      }
+    ],
+    "12. Category picker with custom categories and unique prefixes": [
+      {
+        "executionId": "753bfd36-a92a-40de-9c67-c0ae8d28360a",
+        "chatSessionId": "sess_a8e209f2-6657-456d-826f-6dc418996760",
+        "timestamp": 1796370690181
+      }
+    ],
+    "8.3 Write unit tests for the Extraction_Service": [
+      {
+        "executionId": "2623b56c-f78f-4a06-a81f-cb4185532b35",
+        "chatSessionId": "sess_a4fc7725-1df9-4e9c-bc3c-49ca472427a4",
+        "timestamp": 1796375390793
+      },
+      {
+        "executionId": "2623b56c-f78f-4a06-a81f-cb4185532b35",
+        "chatSessionId": "sess_a4fc7725-1df9-4e9c-bc3c-49ca472427a4",
+        "timestamp": 1796375929101
+      }
+    ]
+  }
+}

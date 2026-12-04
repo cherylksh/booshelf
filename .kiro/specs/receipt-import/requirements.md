@@ -4,7 +4,7 @@
 
 The receipt-import feature turns a receipt into filed index cards with little typing. A person pastes receipt email text into the Add receipts screen. The Librarian saves the receipt as a Source, extracts one Proposal per product, and shows the Proposals for review. The person accepts, edits, rejects, or marks each Proposal "Not keeping", sets the Owner_Label and optional location, and confirms. Each accepted Proposal becomes one or more Item_Units in the Catalogue, linked to the saved Source. The feature warns when a receipt looks like one already imported, shows a "Connect your mailbox (coming soon)" placeholder card, and shows a friendly message when the AI service is unavailable.
 
-This spec covers Must items only. Pasted receipt text is the required input path. Receipt photo upload is optional and marked as such. Saved email file upload (.eml), best-effort care link lookup, duplicate merge, and any working mailbox connection are out of scope.
+This spec covers Must items only. Pasted receipt text is the only input path. Receipt photo upload is out of scope. Saved email file upload (.eml), best-effort care link lookup, duplicate merge, and any working mailbox connection are out of scope.
 
 This spec reuses the data types and rules of `catalogue-core` (`.kiro/specs/catalogue-core`) and does not redefine them: Item_Unit, Product, Source, Fact, Provenance, Status, Owner_Label, Item_ID, Call_Number, Catalogue_Store, Drawer_View and Detail_View keep the meanings given there. Call_Number and Item_ID assignment, Source linkage, and the Provenance rules remain owned by `catalogue-core`. AI librarian decision logic belongs to `librarian-decision`.
 
@@ -15,7 +15,7 @@ PRD references carried through: US-1, US-2, H1, H2, H3, H10, A1, A3. Supporting 
 ## Glossary
 
 - **Receipt_Importer**: the component that runs the intake pipeline: save Source, extract, propose, review, confirm.
-- **Add_Receipts_Screen**: the screen where the person pastes receipt text, optionally uploads a receipt photo, and reviews Proposals.
+- **Add_Receipts_Screen**: the screen where the person pastes receipt text and reviews Proposals.
 - **Librarian**: the AI step that reads receipt text and returns extracted product details. The Librarian runs on the server through Gemini Flash-Lite.
 - **Extraction_Service**: the server-side component that calls Gemini with the receipt content and returns structured JSON.
 - **Receipt_Source**: a Source of type `receipt` created by the Receipt_Importer. Defined by `catalogue-core`.
@@ -47,6 +47,7 @@ PRD references carried through: US-1, US-2, H1, H2, H3, H10, A1, A3. Supporting 
 3. IF the user submits receipt text that is empty or contains only whitespace, THEN THE Add_Receipts_Screen SHALL display a message asking the user to paste receipt text and SHALL NOT start the intake pipeline.
 4. IF the user submits receipt text longer than 20,000 characters, THEN THE Add_Receipts_Screen SHALL display a message stating the 20,000-character limit and SHALL NOT start the intake pipeline.
 5. THE Add_Receipts_Screen SHALL display a short note stating that receipts sent for extraction may be used by Google to improve its products and that demonstration receipts should be made up.
+6. THE Drawer_View SHALL show an 'Add receipts' button that opens the Add_Receipts_Screen, and the Add_Receipts_Screen SHALL have a way back to the Drawer_View.
 
 ---
 
@@ -108,8 +109,8 @@ PRD references carried through: US-1, US-2, H1, H2, H3, H10, A1, A3. Supporting 
 3. WHEN the user chooses `accept` for a Proposal, THE Receipt_Importer SHALL add the Proposal to the Catalogue through the Catalogue_Store with Status `owned`.
 4. WHEN the user chooses `not-keeping` for a Proposal, THE Receipt_Importer SHALL add the Proposal to the Catalogue through the Catalogue_Store with Status `gone`, consistent with Requirement 5.4 of `catalogue-core`.
 5. WHEN the user chooses `reject` for a Proposal, THE Receipt_Importer SHALL discard the Proposal and SHALL leave the Catalogue unchanged for that Proposal.
-6. THE Receipt_Importer SHALL change the Catalogue only after the user chooses `accept` or `not-keeping` for a Proposal.
-7. WHEN a Proposal is added to the Catalogue, THE Receipt_Importer SHALL set the Provenance of each filed Fact to `confirmed` for values the user edited or explicitly accepted, and SHALL keep `extracted` or `inferred` for unedited values accepted without change.
+6. THE Receipt_Importer SHALL create Item_Units and Products only after the user chooses `accept` or `not-keeping`.
+7. WHEN a Proposal is added to the Catalogue, THE Receipt_Importer SHALL set the Provenance of each field the user edited to `confirmed` and SHALL keep the `extracted` or `inferred` Provenance of each unedited field.
 8. WHEN a Proposal is added to the Catalogue, THE Receipt_Importer SHALL link each created Item_Unit to the Receipt_Source from which the Proposal came.
 
 ---
@@ -200,26 +201,11 @@ PRD references carried through: US-1, US-2, H1, H2, H3, H10, A1, A3. Supporting 
 3. THE Receipt_Importer SHALL ensure each filed Item_Unit references exactly one Product that exists in the Catalogue.
 4. WHEN a Proposal is filed, THE Receipt_Importer SHALL make the new Item_Units visible in the Drawer_View without a page reload.
 5. IF the Catalogue_Store rejects a write, THEN THE Add_Receipts_Screen SHALL display a message that the item could not be saved and SHALL keep the Proposal available for another attempt.
+6. WHEN a Proposal is filed, THE Add_Receipts_Screen SHALL show a confirmation naming the new call number(s).
 
 ---
 
-### Requirement 12: Optional receipt photo upload (PRD H1, optional)
-
-**User Story:** As a user, I want to optionally upload a photo of a paper receipt, so that I can catalogue receipts that never arrived by email.
-
-#### Acceptance Criteria
-
-1. WHERE receipt photo upload is enabled, THE Add_Receipts_Screen SHALL display the photo upload control with the label "Optional: upload a receipt photo".
-2. WHERE receipt photo upload is enabled, THE Add_Receipts_Screen SHALL accept JPEG and PNG files.
-3. WHERE receipt photo upload is enabled and the user selects a file larger than 5 MB, THE Add_Receipts_Screen SHALL resize the image in the browser to a longest side of 1600 pixels before sending the image to the Extraction_Service.
-4. WHERE receipt photo upload is enabled and the user selects a file that is not JPEG or PNG, THE Add_Receipts_Screen SHALL display a message listing the accepted file types and SHALL NOT send the file.
-5. WHERE receipt photo upload is enabled, THE Receipt_Importer SHALL store the image as a Receipt_Source `binaryRef` before calling the Extraction_Service, following Requirement 2.
-6. WHERE receipt photo upload is enabled, THE Receipt_Importer SHALL apply Requirements 3 to 11 to Proposals extracted from the image.
-7. THE Add_Receipts_Screen SHALL remain fully usable for pasted receipt text when receipt photo upload is not enabled.
-
----
-
-### Requirement 13: "Connect your mailbox (coming soon)" card (PRD H10, 9.6)
+### Requirement 12: "Connect your mailbox (coming soon)" card (PRD H10, 9.6)
 
 **User Story:** As a user, I want to see that automatic mailbox reading is planned, so that I understand where receipt capture is heading without believing it already works.
 
@@ -231,6 +217,29 @@ PRD references carried through: US-1, US-2, H1, H2, H3, H10, A1, A3. Supporting 
 4. THE Mailbox_Card SHALL present any connect control as disabled.
 5. WHEN the user activates the Mailbox_Card, THE Add_Receipts_Screen SHALL make no network request and SHALL request no mailbox credentials or permissions.
 6. THE Mailbox_Card SHALL be reachable and readable by keyboard and screen reader, and the disabled state SHALL be conveyed by text as well as by styling.
+
+---
+
+### Requirement 13: Category picker with custom categories
+
+**User Story:** As a user, I want to choose a category from a dropdown and create my own when none fits, so that I can organise my things without being limited to a fixed list.
+
+#### Acceptance Criteria
+
+1. THE Add_Receipts_Screen and THE Manual_Entry_Form SHALL present the category of a Proposal through a Category_Picker, a combobox that lists the distinct categories already in the Catalogue together with a small starter set, sorted alphabetically.
+2. WHEN the user types in the Category_Picker, THE Category_Picker SHALL filter the listed categories, ignoring letter case and leading, trailing and repeated whitespace.
+3. WHEN the typed text matches no listed category, THE Category_Picker SHALL show a `Create "<text>"` option, and selecting it SHALL use the new category for that Proposal only. THE Receipt_Importer SHALL store the new category only when the Proposal is filed.
+4. WHEN the typed text matches an existing category in a different letter case, THE Category_Picker SHALL select the existing category and SHALL NOT offer to create a near-duplicate.
+5. THE Category_Picker SHALL be operable by keyboard (arrow keys, Enter, Escape) and SHALL expose combobox roles and the active option to screen readers.
+6. WHEN the category is empty on submission, THE Category_Picker SHALL show the validation message of Requirement 10.4 and the Proposal SHALL NOT be filed.
+7. WHEN the user selects or creates a category, THE Receipt_Importer SHALL set the Provenance of the category to `confirmed`. Until then, the category suggested by the Librarian SHALL be pre-selected and SHALL keep its uncertainty marker.
+8. WHEN a category is selected or created, THE Category_Picker SHALL show the Call_Number prefix that new Item_Units of that category will receive.
+9. WHEN a Proposal with an existing category is filed, THE Receipt_Importer SHALL give the new Item_Units the Call_Number prefix that existing category already uses.
+10. WHEN a Proposal with a new category is filed, THE Receipt_Importer SHALL derive a three-letter prefix from the category name, as `catalogue-core` does for "Kitchen" giving `KIT`.
+11. IF the derived prefix is already used by a different category in the Catalogue, THEN THE Receipt_Importer SHALL choose another unused three-letter prefix by a fixed, repeatable rule: keep the first letter, vary the later letters taken from the name, then step through the alphabet. THE Receipt_Importer SHALL NOT reuse a prefix that belongs to a different category.
+12. THE Receipt_Importer SHALL NOT change the Call_Number of any existing Item_Unit, and two different categories in one Catalogue SHALL NEVER share a prefix.
+13. IF no unused prefix remains, THEN THE Receipt_Importer SHALL refuse to file the Proposal, SHALL show a validation message, and SHALL leave the Catalogue unchanged.
+14. WHEN several Proposals with new categories are filed in one session, THE Receipt_Importer SHALL resolve each prefix against the Catalogue as it stands at filing time, so that the prefixes stay unique.
 
 ---
 

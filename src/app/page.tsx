@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { CardDrawer } from "../components/CardDrawer";
 import { CatalogueExportError, CatalogueStorageError } from "../lib/catalogue/types";
@@ -42,14 +43,28 @@ export default function HomePage() {
     <main className="mx-auto max-w-5xl p-6">
       <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-mono text-3xl font-bold text-stone-900">Booshelf catalogue</h1>
-        <button
-          type="button"
-          onClick={handleExport}
-          disabled={exporting || !catalogue}
-          className="rounded-sm border border-stone-700 bg-white px-4 py-2 font-mono text-sm font-semibold text-stone-900 hover:bg-amber-50 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {exporting ? "Exporting…" : "Export ZIP"}
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href="/add"
+            className="rounded-sm border border-stone-700 bg-white px-4 py-2 font-mono text-sm font-semibold text-stone-900 hover:bg-amber-50"
+          >
+            Add receipts
+          </Link>
+          <Link
+            href="/ask"
+            className="rounded-sm border border-stone-700 bg-white px-4 py-2 font-mono text-sm font-semibold text-stone-900 hover:bg-amber-50"
+          >
+            Ask the librarian
+          </Link>
+          <button
+            type="button"
+            onClick={handleExport}
+            disabled={exporting || !catalogue}
+            className="rounded-sm border border-stone-700 bg-white px-4 py-2 font-mono text-sm font-semibold text-stone-900 hover:bg-amber-50 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {exporting ? "Exporting…" : "Export ZIP"}
+          </button>
+        </div>
       </header>
 
       {storageError && (

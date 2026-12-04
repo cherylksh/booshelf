@@ -9,6 +9,7 @@ import {
   type ExtractionInput,
   type ItemUnit,
   type ManualItemInput,
+  type Source,
 } from "./types";
 
 export interface UseCatalogue {
@@ -23,6 +24,14 @@ export interface UseCatalogue {
   addManualItem: (input: ManualItemInput) => Promise<ItemUnit>;
   addItemFromExtraction: (input: ExtractionInput, sourceId: string) => Promise<ItemUnit>;
   confirmEdit: (itemId: string, field: EditableField, newValue: unknown) => Promise<ItemUnit>;
+  /** Persist pasted receipt text as a `receipt` Source (no items or products). */
+  saveReceiptSource: (text: string) => Promise<Source>;
+  /** Persist one Item_Unit that references an existing Product. */
+  addSiblingUnit: (
+    productId: string,
+    input: Parameters<CatalogueStore["addSiblingUnit"]>[1],
+    sourceId: string,
+  ) => Promise<ItemUnit>;
   /** Resolves with the zip bytes; rejects (e.g. CatalogueExportError) so the caller can offer a retry. */
   exportZip: () => Promise<Uint8Array>;
 }
@@ -112,6 +121,11 @@ export function useCatalogue(store?: CatalogueStore): UseCatalogue {
     ),
     confirmEdit: useCallback(
       (itemId, field, newValue) => run((s) => s.confirmEdit(itemId, field, newValue), true),
+      [run],
+    ),
+    saveReceiptSource: useCallback((text) => run((s) => s.saveReceiptSource(text), true), [run]),
+    addSiblingUnit: useCallback(
+      (productId, input, sourceId) => run((s) => s.addSiblingUnit(productId, input, sourceId), true),
       [run],
     ),
     exportZip: useCallback(() => run((s) => s.exportZip(), false), [run]),

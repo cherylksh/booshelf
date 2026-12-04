@@ -40,6 +40,66 @@ export function categoryCodeFromName(name: string): string {
   return letters.slice(0, 3).padEnd(3, "X");
 }
 
+function normalizeCategory(name: string): string {
+  return name.replace(/\s+/g, "").toLowerCase();
+}
+
+function nameLetters(name: string): string {
+  return name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^A-Za-z]/g, "")
+    .toUpperCase();
+}
+
+/**
+ * Resolve the call-number prefix for a category.
+ *
+ * 1. A category that already has an Item_Unit keeps the prefix stored on its
+ *    call number (never recomputed).
+ * 2. Otherwise the derived code is used if no other category uses it.
+ * 3. Otherwise candidates are tried in a fixed order: first + second + each
+ *    later letter; first + each ordered pair of the remaining letters; then
+ *    AAA..ZZZ. The first unused code wins.
+ * 4. If every code is taken, throws CatalogueValidationError.
+ */
+export function resolveCategoryCode(catalogue: Catalogue, category: string): string {
+  const wanted = normalizeCategory(category);
+  const used = new Set<string>();
+  let existing: string | undefined;
+  for (const item of catalogue.items) {
+    const prefix = item.callNumber.split("-")[0];
+    used.add(prefix);
+    if (existing === undefined) {
+      const product = catalogue.products[item.productId];
+      if (product && normalizeCategory(product.category.value) === wanted) existing = prefix;
+    }
+  }
+  if (existing !== undefined) return existing;
+
+  const base = categoryCodeFromName(category);
+  if (!used.has(base)) return base;
+
+  const letters = nameLetters(category).padEnd(3, "X");
+  const candidates: string[] = [];
+  for (let i = 2; i < letters.length; i++) candidates.push(letters[0] + letters[1] + letters[i]);
+  for (let i = 1; i < letters.length; i++) {
+    for (let j = i + 1; j < letters.length; j++) candidates.push(letters[0] + letters[i] + letters[j]);
+  }
+  for (const c of candidates) if (!used.has(c)) return c;
+
+  const A = 65;
+  for (let a = 0; a < 26; a++) {
+    for (let b = 0; b < 26; b++) {
+      for (let c = 0; c < 26; c++) {
+        const code = String.fromCharCode(A + a, A + b, A + c);
+        if (!used.has(code)) return code;
+      }
+    }
+  }
+  throw new CatalogueValidationError(`No category codes remain for category "${category}"`);
+}
+
 /**
  * Produce the next Call_Number `{CODE}-{NNNN}` for a category code, never
  * colliding with any call number already in the catalogue.

@@ -1,4 +1,4 @@
-import { categoryCodeFromName, generateItemId, nextCallNumber } from "./ids";
+import { generateItemId, nextCallNumber, resolveCategoryCode } from "./ids";
 import { z } from "zod";
 import { filterItems } from "./search";
 import {
@@ -71,7 +71,7 @@ function buildRecords(
 
   const item: ItemUnit = {
     itemId: generateItemId(),
-    callNumber: nextCallNumber(categoryCodeFromName(input.category), cat),
+    callNumber: nextCallNumber(resolveCategoryCode(cat, input.category), cat),
     productId,
     ownerLabel: fact(input.ownerLabel, prov("ownerLabel")),
     status: fact(input.status ?? "owned", prov("status")),
@@ -129,8 +129,9 @@ export function addItemFromExtraction(
   sourceId: string,
 ): Catalogue {
   const inferred = new Set<FieldName>(input.inferredFields ?? []);
+  const confirmed = new Set<FieldName>(input.confirmedFields ?? []);
   const { product, item } = buildRecords(cat, input, sourceId, (f) =>
-    inferred.has(f) ? "inferred" : "extracted",
+    confirmed.has(f) ? "confirmed" : inferred.has(f) ? "inferred" : "extracted",
   );
 
   return validated({
@@ -138,6 +139,65 @@ export function addItemFromExtraction(
     products: { ...cat.products, [product.productId]: product },
     sources: cat.sources,
   });
+}
+
+/**
+ * Save pasted receipt text as a `receipt` Source. Creates no Item_Unit or
+ * Product. Returns the new catalogue and the created Source.
+ *
+ * Requirements: 2.1, 2.2, 2.3, 11.1
+ */
+export function saveSource(cat: Catalogue, text: string): { next: Catalogue; source: Source } {
+  const source: Source = {
+    sourceId: generateItemId(),
+    type: "receipt",
+    text,
+    createdAt: new Date().toISOString(),
+  };
+  const next = validated({ ...cat, sources: { ...cat.sources, [source.sourceId]: source } });
+  return { next, source };
+}
+
+/**
+ * Add one Item_Unit that references an existing Product (no new Product is
+ * created). Facts are `extracted`, except those named in `input.inferredFields`,
+ * which are `inferred`. The call number is allocated from the Product's category.
+ * Throws CatalogueValidationError if the product or source does not exist.
+ *
+ * Requirements: 7.2, 7.3, 11.1
+ */
+export function addSiblingUnit(
+  cat: Catalogue,
+  productId: string,
+  input: Omit<ExtractionInput, "name" | "category" | "careLinks" | "keywords">,
+  sourceId: string,
+): Catalogue {
+  const product = cat.products[productId];
+  if (product === undefined) {
+    throw new CatalogueValidationError(`No product with productId "${productId}"`);
+  }
+  if (!(sourceId in cat.sources)) {
+    throw new CatalogueValidationError(`No source with sourceId "${sourceId}"`);
+  }
+
+  const inferred = new Set<FieldName>(input.inferredFields ?? []);
+  const confirmed = new Set<FieldName>(input.confirmedFields ?? []);
+  const prov = (f: FieldName): Provenance =>
+    confirmed.has(f) ? "confirmed" : inferred.has(f) ? "inferred" : "extracted";
+
+  const item: ItemUnit = {
+    itemId: generateItemId(),
+    callNumber: nextCallNumber(resolveCategoryCode(cat, product.category.value), cat),
+    productId,
+    ownerLabel: fact(input.ownerLabel, prov("ownerLabel")),
+    status: fact(input.status ?? "owned", prov("status")),
+    sourceIds: [sourceId],
+    createdAt: new Date().toISOString(),
+  };
+  if (input.condition !== undefined) item.condition = fact(input.condition, prov("condition"));
+  if (input.location !== undefined) item.location = fact(input.location, prov("location"));
+
+  return validated({ ...cat, items: [...cat.items, item] });
 }
 
 // ---------------------------------------------------------------------------

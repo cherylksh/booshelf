@@ -1,0 +1,380 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `src/lib/librarian-decision/context-package.ts`": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379076776
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379085700
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379305564
+      }
+    ],
+    "1.2 Create `src/lib/librarian-decision/candidates.ts`": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379076846
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379310079
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379405930
+      }
+    ],
+    "1.3 Create `src/lib/librarian-decision/recommendation.ts`": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379076900
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379409389
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379467104
+      }
+    ],
+    "1.4 Create generators in `tests/librarian-decision/arbitraries.ts`": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379077062
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379470740
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379677717
+      }
+    ],
+    "2.1 Create `src/lib/librarian-decision/proposed-update.ts`": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379077133
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379471505
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379676552
+      }
+    ],
+    "2.2 Create `src/lib/librarian-decision/consulted-view.ts`": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379077189
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379472305
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379675747
+      }
+    ],
+    "2.3 Create `src/components/OutcomeBadge.tsx`": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379077240
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379472714
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379677082
+      }
+    ],
+    "3. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379077290
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379685549
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796380073231
+      }
+    ],
+    "4.1 Create `src/lib/librarian-decision/decision-service.ts`": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379077423
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796380078656
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796380231375
+      }
+    ],
+    "4.2 Create `src/lib/librarian-decision/librarian.ts` (server-only)": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379077484
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796380079119
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796380232026
+      }
+    ],
+    "4.3 Create `src/lib/librarian-decision/advisor.ts` (server-only)": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379077530
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796380236691
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796380316888
+      }
+    ],
+    "4.4 Create `src/app/api/ask/route.ts`": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379077567
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796380320157
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796380391221
+      }
+    ],
+    "5. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379077613
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796380394508
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796380487430
+      }
+    ],
+    "6.1 Create `src/lib/librarian-decision/conversation.ts` (reducer)": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379077704
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796380491561
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796380970719
+      }
+    ],
+    "6.2 Implement `useLibrarianConversation()` in `src/lib/librarian-decision/conversation.ts`": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379077746
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796380974387
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796381149797
+      }
+    ],
+    "7.1 Build `src/components/ConsultedPanel.tsx` and `src/components/ProposedUpdateCard.tsx`": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379077784
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796381153415
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796381209399
+      }
+    ],
+    "7.2 Build the Ask_Screen in `src/app/ask/page.tsx`": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379077830
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796381212752
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796381330105
+      }
+    ],
+    "7.3 Add the 'Ask the librarian' button to the Drawer_View in `src/app/page.tsx`": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379077863
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796381213583
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796381330735
+      }
+    ],
+    "7.5 Check `data/sample-catalogue` supports the six scenarios in Requirement 12": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379077957
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379086348
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379306051
+      }
+    ],
+    "8. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379077998
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796381334807
+      },
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796381380658
+      }
+    ],
+    "2. Implement Proposed_Update filtering, the Consulted_Panel projection and Outcome badge text": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379677128
+      }
+    ],
+    "1. Define schemas, candidate set, enforcement and test generators": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796379678084
+      }
+    ],
+    "4. Implement the Decision_Service and API route": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796380391268
+      }
+    ],
+    "6. Implement the conversation reducer and hook": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796381149851
+      }
+    ],
+    "7. Build the Ask_Screen UI": [
+      {
+        "executionId": "90373519-c3fe-4e03-a5dc-0e3dcd44a706",
+        "chatSessionId": "sess_efdbb7e4-fd02-4924-807c-00020a583b2c",
+        "timestamp": 1796381330781
+      }
+    ]
+  }
+}
